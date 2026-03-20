@@ -27,21 +27,59 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);
 .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,9vw,110px);font-weight:300;line-height:.9;color:var(--sand);position:relative;opacity:0;animation:fadeUp .8s .4s forwards;letter-spacing:-1px;}
 .hero h1 em{font-style:italic;color:var(--saffron);}
 .hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.5vw,23px);font-weight:300;font-style:italic;color:rgba(244,235,216,.65);margin-top:24px;position:relative;opacity:0;animation:fadeUp .8s .6s forwards;max-width:580px;}
-.hero-badges{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap;justify-content:center;position:relative;opacity:0;animation:fadeUp .8s .8s forwards;}
+.hero-badges{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;justify-content:center;position:relative;opacity:0;animation:fadeUp .8s .8s forwards;}
+.hero-cta{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:all .25s;min-width:185px;}
+.hero-cta:hover{background:rgba(255,255,255,.13);border-color:rgba(184,137,42,.5);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.hcta-icon{font-size:26px;flex-shrink:0;}
+.hcta-label{font-size:13px;font-weight:600;color:var(--sand);letter-spacing:.3px;}
+.hcta-sub{font-size:11px;color:rgba(244,235,216,.45);margin-top:2px;letter-spacing:.5px;}
 .badge{padding:8px 18px;border-radius:100px;font-size:12px;font-weight:500;letter-spacing:.5px;border:1px solid;}
-.badge-home{background:rgba(26,92,74,.3);border-color:rgba(26,92,74,.6);color:#7FCAB8;}
-.badge-fly{background:rgba(212,85,10,.2);border-color:rgba(212,85,10,.5);color:#F0A070;}
-.badge-months{background:rgba(184,137,42,.2);border-color:rgba(184,137,42,.5);color:#D4B060;}
+/* EXPORT BUTTON */
+.export-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px;padding:16px 20px;background:rgba(26,92,74,.12);border:1px solid rgba(26,92,74,.3);border-radius:14px;}
+.export-bar-text{font-size:13px;color:rgba(244,235,216,.7);}
+.export-bar-text strong{color:#A8E8D0;}
+.export-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#1A5C4A,#0F3D2C);border:1px solid rgba(26,92,74,.5);color:#A8E8D0;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.export-btn:hover{background:linear-gradient(135deg,#22704E,#1A5C4A);box-shadow:0 5px 18px rgba(26,92,74,.45);transform:translateY(-2px);}
+.export-btn-copy{background:linear-gradient(135deg,#B8400A,#8A2A06);border-color:rgba(184,64,10,.5);color:#FFD0B0;}
+.export-btn-copy:hover{background:linear-gradient(135deg,#D4550A,#B8400A);box-shadow:0 5px 18px rgba(184,64,10,.4);}
+/* PRINT STYLES */
+@media print{
+  .nav-strip,.hero,.scroll-hint,.dest-controls,.trip-summary,.export-bar,.section:not(#planner){display:none!important;}
+  #planner{display:block!important;padding:0!important;max-width:100%!important;}
+  .planner-wrap{background:#fff!important;color:#000!important;border:1px solid #ccc!important;border-radius:0!important;padding:20px!important;}
+  .gen-itin{background:#fff!important;border:none!important;padding:0!important;}
+  .gen-itin-title{color:#B8400A!important;border-bottom:2px solid #E0D4BE;padding-bottom:10px;margin-bottom:20px;}
+  .itin-circle{print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .itin-day-title{color:#12080A!important;}
+  .itin-day-label{opacity:.7;}
+  .itin-day-desc{color:#444!important;}
+  .itin-day-desc strong{color:#12080A!important;}
+  .itin-line{background:#ddd!important;}
+  .itin-tag{background:#f0ebe0!important;color:#666!important;}
+  body{font-size:10.5pt;background:#fff!important;}
+  @page{margin:16mm 14mm;size:A4;}
+}
 .scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(244,235,216,.3);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s ease-in-out infinite;}
 .scroll-hint::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,rgba(244,235,216,.3),transparent);}
 @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 
 /* NAV */
-.nav-strip{position:sticky;top:0;z-index:100;background:rgba(18,8,10,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(184,137,42,.2);display:flex;justify-content:center;overflow-x:auto;scrollbar-width:none;}
+.nav-wrap{position:sticky;top:0;z-index:100;background:#140A06;}
+.nav-top-bar{background:rgba(184,137,42,.13);border-bottom:1px solid rgba(184,137,42,.2);text-align:center;padding:5px 12px;font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(184,137,42,.7);}
+.nav-strip{display:flex;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:10px 16px 12px;gap:8px;border-bottom:2px solid rgba(212,85,10,.2);}
 .nav-strip::-webkit-scrollbar{display:none;}
-.nav-btn{padding:16px 20px;background:none;border:none;color:rgba(244,235,216,.5);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:all .3s;border-bottom:2px solid transparent;}
-.nav-btn:hover,.nav-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-btn{position:relative;padding:12px 20px 12px 16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;color:rgba(244,235,216,.5);font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:all .22s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:row;align-items:center;gap:9px;min-width:0;flex-shrink:0;}
+.nav-btn .nav-icon{font-size:19px;line-height:1;flex-shrink:0;transition:transform .22s;}
+.nav-btn .nav-label{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;transition:all .22s;}
+.nav-btn:hover{color:var(--sand);background:rgba(255,255,255,.13);border-color:rgba(184,137,42,.5);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.35);}
+.nav-btn:hover .nav-icon{transform:scale(1.2);}
+.nav-btn.active{color:#fff;background:linear-gradient(135deg,#D4550A 0%,#9A2E06 100%);border-color:rgba(212,85,10,.7);box-shadow:0 6px 24px rgba(212,85,10,.5);transform:translateY(-2px);}
+.nav-btn.active .nav-label{color:#FFE8D0;letter-spacing:1px;}
+.nav-btn.active .nav-icon{transform:scale(1.1);}
+.nav-btn.active::before{content:'';position:absolute;inset:-2px;border-radius:15px;background:linear-gradient(135deg,rgba(212,85,10,.4),transparent);z-index:-1;}
+.nav-btn.active::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid #D4550A;}
+.nav-hint{display:none;}
 
 /* SECTIONS */
 .section{display:none;padding:70px 24px;max-width:1100px;margin:0 auto;animation:fadeIn .5s ease;}
@@ -194,21 +232,52 @@ footer strong{color:var(--gold);font-weight:500;}
   <h1><em>Incredible</em><br>India</h1>
   <p class="hero-sub">From your home in Bengaluru to the palaces of Rajasthan — planned for July & August, priced in CAD.</p>
   <div class="hero-badges">
-    <span class="badge badge-home">🏠 Home: Bengaluru (Free)</span>
-    <span class="badge badge-fly">✈ BLR → DEL</span>
-    <span class="badge badge-months">🌤 July & August</span>
+    <div class="hero-cta" onclick="document.querySelector('.nav-wrap').scrollIntoView({behavior:'smooth'});show('planner')" role="button" tabindex="0">
+      <span class="hcta-icon">🗓</span>
+      <div class="hcta-text">
+        <div class="hcta-label">Start Planning</div>
+        <div class="hcta-sub">Build your itinerary →</div>
+      </div>
+    </div>
+    <div class="hero-cta" onclick="document.querySelector('.nav-wrap').scrollIntoView({behavior:'smooth'});show('transport')" role="button" tabindex="0">
+      <span class="hcta-icon">✈️</span>
+      <div class="hcta-text">
+        <div class="hcta-label">Flights & Transport</div>
+        <div class="hcta-sub">BLR → DEL + all legs →</div>
+      </div>
+    </div>
+    <div class="hero-cta" onclick="document.querySelector('.nav-wrap').scrollIntoView({behavior:'smooth'});show('monsoon')" role="button" tabindex="0">
+      <span class="hcta-icon">🌤</span>
+      <div class="hcta-text">
+        <div class="hcta-label">July & August Guide</div>
+        <div class="hcta-sub">Monsoon travel tips →</div>
+      </div>
+    </div>
   </div>
   <div class="scroll-hint">Scroll</div>
 </div>
 
 <!-- NAV -->
-<nav class="nav-strip">
-  <button class="nav-btn active" onclick="show('planner')">🗓 Build Itinerary</button>
-  <button class="nav-btn" onclick="show('transport')">✈ Transport & Prices</button>
-  <button class="nav-btn" onclick="show('north')">🕌 North India</button>
-  <button class="nav-btn" onclick="show('south')">🌿 Near Bengaluru</button>
-  <button class="nav-btn" onclick="show('monsoon')">🌦 Monsoon Guide</button>
-</nav>
+<div class="nav-wrap">
+  <div class="nav-top-bar">👇 Tap any section to explore your trip</div>
+  <nav class="nav-strip">
+    <button class="nav-btn active" onclick="show('planner')">
+      <span class="nav-icon">🗓</span><span class="nav-label">Build Itinerary</span>
+    </button>
+    <button class="nav-btn" onclick="show('transport')">
+      <span class="nav-icon">✈️</span><span class="nav-label">Transport & Prices</span>
+    </button>
+    <button class="nav-btn" onclick="show('north')">
+      <span class="nav-icon">🕌</span><span class="nav-label">North India</span>
+    </button>
+    <button class="nav-btn" onclick="show('south')">
+      <span class="nav-icon">🌿</span><span class="nav-label">Near Bengaluru</span>
+    </button>
+    <button class="nav-btn" onclick="show('monsoon')">
+      <span class="nav-icon">🌦️</span><span class="nav-label">Monsoon Guide</span>
+    </button>
+  </nav>
+</div>
 
 <!-- ══════════ INTERACTIVE PLANNER ══════════ -->
 <div id="planner" class="section visible">
@@ -229,7 +298,19 @@ footer strong{color:var(--gold);font-weight:500;}
     </div>
 
     <div class="gen-itin" id="generatedItin">
-      <div class="gen-itin-title">Your Itinerary</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div class="gen-itin-title" style="margin-bottom:0;">Your Itinerary</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="exportBtns" style="display:none;">
+          <button class="export-btn" onclick="exportPrint()" title="Print or save as PDF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / PDF
+          </button>
+          <button class="export-btn export-btn-copy" onclick="exportText()" title="Copy as plain text">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Text
+          </button>
+        </div>
+      </div>
       <div id="itinDays"><p style="color:rgba(244,235,216,.4);font-size:14px;">Add days to destinations above to generate your itinerary.</p></div>
     </div>
   </div>
@@ -302,32 +383,26 @@ footer strong{color:var(--gold);font-weight:500;}
 <div id="south" class="section">
   <div class="section-label">Starting from Home</div>
   <h2 class="section-title">Escapes<br><em>Near Bengaluru</em></h2>
-  <p class="section-intro">Great day trips and weekend getaways within driving distance. Note: most South India hill stations are best avoided in July–August — Hampi and Kabini are the exceptions.</p>
+  <p class="section-intro">Great day trips and weekend getaways within driving distance. Note: most South India hill stations are best avoided in July–August — Mysore and Kabini are your best bets.</p>
 
   <div class="banner banner-amber">
     <div class="banner-icon">⚠️</div>
     <div><h3>South India Monsoon Reality</h3>
-    <p>Bengaluru's neighbours experience the <strong>Southwest Monsoon heavily in July & August.</strong> Ooty, Coorg and Goa get very heavy rain. <strong>Best options right now: Hampi (rain shadow — minimal rain!) and Kabini (light rain, great wildlife).</strong> Save Ooty and Coorg for October–May.</p></div>
+    <p>Bengaluru's neighbours experience the <strong>Southwest Monsoon heavily in July & August.</strong> Ooty, Coorg and Goa get very heavy rain. <strong>Best options right now: Mysore (moderate rain, all indoor sights accessible) and Kabini (light rain, spectacular wildlife).</strong> Save Ooty and Coorg for October–May.</p></div>
   </div>
 
   <div class="cards-grid">
     <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🪨</span><div class="card-name">Hampi</div><div class="card-region">Karnataka · 6–7h from BLR</div><span class="rain-pill rain-low">Minimal Rain ✓</span></div>
-      <div class="card-body"><p class="card-desc">UNESCO World Heritage ruins of the Vijayanagara Empire across surreal boulder landscapes. Hampi lies in a rain shadow — minimal rainfall July–August. The ruins look breathtaking against monsoon-green surroundings. Best monsoon-season getaway from Bengaluru.</p>
-      <div class="card-tags"><span class="tag">UNESCO Heritage</span><span class="tag">Stone Chariot</span><span class="tag">✅ Best Jul–Aug</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Minimal — ideal!</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~340 km / 6–7h</span></div></div></div>
+      <div class="card-header"><span class="card-emoji">🏛</span><div class="card-name">Mysore</div><div class="card-region">Karnataka · 3h from BLR</div><span class="rain-pill rain-mid">Moderate Rain — OK</span></div>
+      <div class="card-body"><p class="card-desc">Home to one of India's most magnificent palaces — the Wadiyar dynasty's Indo-Saracenic masterpiece. On Sunday evenings, 97,000 light bulbs illuminate it to breathtaking effect. Moderate rain in July–August but all key sights (palace interiors, Chamundi Hills, Devaraja Market, Brindavan Gardens) are fully accessible. A perfect getaway from Bengaluru.</p>
+      <div class="card-tags"><span class="tag">Royal Palace</span><span class="tag">Sunday Illumination</span><span class="tag">Mysore Silk</span><span class="tag">Brindavan Gardens</span></div>
+      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Moderate — manageable</span></div><div class="info-item"><span class="info-label">Palace Hours</span><span class="info-value">10 AM – 5:30 PM daily</span></div><div class="info-item"><span class="info-label">Entry (Indian)</span><span class="info-value">₹150 ≈ CA$2.40</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~145 km / 3h</span></div></div></div>
     </div>
     <div class="place-card">
       <div class="card-header"><span class="card-emoji">🐘</span><div class="card-name">Kabini & Nagarhole</div><div class="card-region">Karnataka · 4–5h from BLR</div><span class="rain-pill rain-mid">Light Rain ✓</span></div>
       <div class="card-body"><p class="card-desc">South India's finest wildlife reserve. Huge elephant herds gather at the Kabini backwaters in July–August — sightings are spectacular and the forest is lush green. Light rains don't disrupt morning and evening safaris. Book resorts early.</p>
       <div class="card-tags"><span class="tag">Tiger Reserve</span><span class="tag">Elephants</span><span class="tag">✅ Good Jul–Aug</span></div>
       <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Light — scenic!</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~220 km / 4–5h</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🏛</span><div class="card-name">Mysuru Palace</div><div class="card-region">Mysore · 3h from BLR</div><span class="rain-pill rain-mid">Moderate Rain</span></div>
-      <div class="card-body"><p class="card-desc">One of India's most magnificent palaces — 97,000 bulbs illuminate it on Sunday evenings. Moderate rain in July–August but all key sights (palace, zoo, Chamundi Hills) are accessible. Great for a day trip with umbrella in hand.</p>
-      <div class="card-tags"><span class="tag">Royal Palace</span><span class="tag">Sunday Lights</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Entry (Indian)</span><span class="info-value">₹150 ≈ CA$2.40</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~145 km / 3h</span></div></div></div>
     </div>
     <div class="place-card">
       <div class="card-header"><span class="card-emoji">🌄</span><div class="card-name">Ooty</div><div class="card-region">Nilgiris, Tamil Nadu · 5–6h</div><span class="rain-pill rain-high">Heavy Rain Jul–Aug ❌</span></div>
@@ -359,9 +434,8 @@ footer strong{color:var(--gold);font-weight:500;}
   <div class="monsoon-grid">
     <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Udaipur</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-dry">JUL</div><div class="mc-label">Dry</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Dry</div></div></div><p class="drc-verdict"><strong>✅ Excellent.</strong> Desert climate, very little rain. Short evening showers possible but won't disrupt plans. Lush greenery, fewer tourists, 30–50% cheaper hotels.</p></div>
     <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Jaipur</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-dry">JUL</div><div class="mc-label">Low</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Low</div></div></div><p class="drc-verdict"><strong>✅ Recommended.</strong> Desert geography keeps rain minimal. Brief cooling showers only. Amber Fort far less crowded than peak winter season.</p></div>
-    <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Hampi</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-dry">JUL</div><div class="mc-label">Minimal</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Minimal</div></div></div><p class="drc-verdict"><strong>✅ Hidden gem.</strong> Rain shadow area near Bengaluru — very little rain. Ruins look magnificent against green monsoon backdrops.</p></div>
+    <div class="drc drc-amber"><div class="drc-head"><div class="drc-name">Mysore</div><div class="drc-dot dot-amber"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Moderate</div></div><div><div class="month-cell mc-mild">AUG</div><div class="mc-label">Moderate</div></div></div><p class="drc-verdict"><strong>⚠️ Fine for covered sights.</strong> Palace interiors, Chamundi Hills, Devaraja Market, and Brindavan Gardens are all accessible in moderate rain. Carry an umbrella.</p></div>
     <div class="drc drc-amber"><div class="drc-head"><div class="drc-name">Delhi & Agra</div><div class="drc-dot dot-amber"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Moderate</div></div><div><div class="month-cell mc-mild">AUG</div><div class="mc-label">Moderate</div></div></div><p class="drc-verdict"><strong>⚠️ Manageable.</strong> Afternoon showers — plan monuments for 6–11 AM. Taj Mahal in monsoon mist is genuinely spectacular. High humidity.</p></div>
-    <div class="drc drc-amber"><div class="drc-head"><div class="drc-name">Mysore</div><div class="drc-dot dot-amber"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Moderate</div></div><div><div class="month-cell mc-mild">AUG</div><div class="mc-label">Moderate</div></div></div><p class="drc-verdict"><strong>⚠️ Fine for covered sights.</strong> Moderate rain but palace interiors, zoo, and temple are all accessible. Carry an umbrella.</p></div>
     <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Kabini Wildlife</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Light</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Light</div></div></div><p class="drc-verdict"><strong>✅ Surprisingly great.</strong> Lush green forest, elephants gather at the backwaters. Morning & evening safaris largely unaffected by light rain.</p></div>
     <div class="drc drc-red"><div class="drc-head"><div class="drc-name">Ooty / Coorg</div><div class="drc-dot dot-red"></div></div><div class="drc-months"><div><div class="month-cell mc-wet">JUL</div><div class="mc-label">Very Heavy</div></div><div><div class="month-cell mc-wet">AUG</div><div class="mc-label">Very Heavy</div></div></div><p class="drc-verdict"><strong>❌ Avoid Jul–Aug.</strong> Full Southwest Monsoon force. Roads flood, trekking impossible, near-zero visibility. Both are spectacular — save for Oct–May.</p></div>
     <div class="drc drc-red"><div class="drc-head"><div class="drc-name">Goa</div><div class="drc-dot dot-red"></div></div><div class="drc-months"><div><div class="month-cell mc-wet">JUL</div><div class="mc-label">Peak</div></div><div><div class="month-cell mc-wet">AUG</div><div class="mc-label">Peak</div></div></div><p class="drc-verdict"><strong>❌ Skip Jul–Aug.</strong> Beach shacks closed, seas dangerous, heavy rain daily. Save Goa for November–March for the full experience.</p></div>
@@ -392,18 +466,18 @@ const DESTINATIONS = [
     id: 'bengaluru', name: 'Bengaluru', emoji: '🏠', region: 'Karnataka — Your Home Base',
     rain: 'ok', rainLabel: '✅ Free Accommodation',
     color: '#1A5C4A', defaultDays: 0, minDays: 0, maxDays: 30,
-    costPerDay: 0, // home!
+    costPerDay: 0,
     activities: [
-      { title: 'Home Base — Rest & Prep', desc: 'Relax at home, pack your bags, and get ready for the adventure. Visit <strong>Lalbagh Botanical Garden</strong> or Cubbon Park if time permits.' },
-      { title: 'Bengaluru City Explore', desc: 'Visit <strong>ISKCON Temple, Tipu Sultan Palace</strong>, and the vibrant Chickpet market. Sample local cuisine at MTR or Vidyarthi Bhavan.' },
-      { title: 'Day Trip — Nandi Hills', desc: 'Early morning drive to <strong>Nandi Hills</strong> for sunrise views over Bengaluru. Back in time for lunch at home.' },
-      { title: 'Bengaluru Museums & Art', desc: 'Visit <strong>Visvesvaraya Industrial Museum</strong>, National Gallery of Modern Art, and Chitrakala Parishath art gallery.' },
-      { title: 'Day Trip — Kabini Wildlife', desc: 'Early start to <strong>Kabini National Park</strong> for morning and evening safaris — elephant herds in monsoon green.' },
-      { title: 'Day Trip — Mysore Palace', desc: 'Drive to <strong>Mysuru Palace</strong> (3h). Explore the palace, Chamundi Hills, and Devaraja Market. Return to Bengaluru by evening.' },
-      { title: 'Bengaluru Food & Culture', desc: 'Explore <strong>VV Puram Food Street</strong> for local snacks, visit Bannerghatta Biological Park, and end the evening on Brigade Road.' },
-      { title: 'Day Trip — Shivanasamudra Falls', desc: 'Drive 2h to the spectacular <strong>Shivanasamudra waterfalls</strong> — at their most dramatic in monsoon season. Return by evening.' },
-      { title: 'Bengaluru Heritage Walks', desc: 'Explore the heritage lanes of <strong>Malleswaram</strong>, Basavanagudi, and old Pete (Bengaluru\'s historic market district).' },
-      { title: 'Day Trip — Hampi Express', desc: 'Overnight bus or early drive to <strong>Hampi</strong> for a quick 1-day rush through the UNESCO ruins. Return by overnight bus.' },
+      { title: 'UB City & Upscale Bengaluru', desc: 'Begin at <strong>UB City</strong> — Bengaluru\'s most prestigious luxury mall with Louis Vuitton, Versace, and Armani. Dine at one of the rooftop restaurants overlooking the skyline. Evening: cocktails at a rooftop bar on Vittal Mallya Road.' },
+      { title: 'Ebony Restaurant & MG Road', desc: 'Lunch at <strong>Ebony</strong>, the iconic 13th-floor fine dining restaurant on MG Road — legendary for its panoramic city views and Continental-meets-Indian menu. Afternoon: stroll <strong>MG Road</strong> and Brigade Road for premium shopping.' },
+      { title: 'Commercial Street & Russell Market', desc: 'Morning at <strong>Commercial Street</strong> — Bengaluru\'s most famous shopping street, stretching over 400 metres with everything from designer boutiques to street jewellery. Nearby <strong>Russell Market</strong> for fresh florals and local colour.' },
+      { title: 'OIA Bangalore & Indiranagar', desc: 'Explore <strong>OIA Bangalore</strong> (on the island apartments precinct) — a stunning waterfront lifestyle destination. Afternoon: <strong>Indiranagar 100 Feet Road</strong>, Bengaluru\'s hippest stretch of cafés, wine bars, and concept stores.' },
+      { title: 'Lavelle Road & Vittal Mallya Road', desc: 'Morning: coffee at a specialty café on <strong>Lavelle Road</strong>, then walk <strong>Vittal Mallya Road</strong> — the most upscale corridor in Bengaluru lined with premium hotels, the Leela and ITC Windsor. Afternoon: Indigo XP or Olive Beach for lunch.' },
+      { title: 'Koramangala & Church Street', desc: 'Brunch on <strong>Church Street</strong> — Bengaluru\'s café culture at its finest. Afternoon: explore <strong>Koramangala 5th Block</strong>, the startup heartland with rooftop restaurants, speakeasies, and dessert bars.' },
+      { title: 'Sadashivanagar & Dollars Colony', desc: 'Morning drive through <strong>Sadashivanagar</strong> and Dollars Colony — Bengaluru\'s most exclusive residential neighbourhoods, tree-lined avenues with heritage bungalows. Afternoon: gallery-hopping in Vasanth Nagar.' },
+      { title: 'Day Trip — Nandi Hills Sunrise', desc: 'Pre-dawn drive to <strong>Nandi Hills</strong> (60km, ~1.5h) for sunrise above the clouds. Return to Bengaluru for a late breakfast at home or at The Oberoi\'s ANGSANA spa brunch.' },
+      { title: 'Whitefield & ITPL Upscale Circuit', desc: 'Explore <strong>Whitefield\'s</strong> upscale side — Phoenix Marketcity for premium brands, The Den and JW Marriott for afternoon tea. Evening: rooftop dining at Farzi Café or Olive Bar & Kitchen.' },
+      { title: 'Jayanagar & VV Puram Food Street', desc: 'Evening at the legendary <strong>VV Puram Food Street</strong> (Thindi Beedi) for masala dosas, akki roti, and Bengaluru\'s finest street food. Afternoon: Jayanagar 4th Block for saree shopping and traditional gold jewellery.' },
     ]
   },
   {
@@ -479,21 +553,21 @@ const DESTINATIONS = [
     ]
   },
   {
-    id: 'hampi', name: 'Hampi', emoji: '🪨', region: 'Karnataka — 6–7h from BLR',
-    rain: 'ok', rainLabel: '✅ Minimal Rain Jul–Aug',
-    color: '#7A5A30', defaultDays: 0, minDays: 0, maxDays: 30,
-    costPerDay: 35,
+    id: 'mysore', name: 'Mysore', emoji: '🏛', region: 'Karnataka — 3h from BLR',
+    rain: 'warn', rainLabel: '⚠️ Moderate Rain — Manageable',
+    color: '#8A3A6A', defaultDays: 0, minDays: 0, maxDays: 30,
+    costPerDay: 40,
     activities: [
-      { title: 'Virupaksha Temple + Stone Chariot', desc: 'Arrive from Bengaluru. Morning: <strong>Virupaksha Temple</strong> (active since 7th century). Afternoon: the iconic <strong>Stone Chariot</strong> at Vittala Temple complex.' },
-      { title: 'Hampi Ruins Deep Dive', desc: '<strong>Lotus Mahal, Elephant Stables,</strong> Hazara Rama Temple. Afternoon: coracle ride on the <strong>Tungabhadra River</strong> and boulder-hopping on the north bank.' },
-      { title: 'Matanga Hill Sunrise', desc: 'Pre-dawn hike up <strong>Matanga Hill</strong> for 360° sunrise views over the entire ruins landscape. Visit Hemakuta Hill temples. Evening: Hampi Bazaar.' },
-      { title: 'Hampi Royal Enclosure', desc: 'Full morning in the <strong>Royal Enclosure</strong> — Mahanavami Dibba platform, Queen\'s Bath, and underground Prasanna Virupaksha Temple.' },
-      { title: 'Rock Climbing + Anegundi Village', desc: 'Morning: bouldering and <strong>rock climbing</strong> in Hampi\'s famous boulder fields. Afternoon: cross to <strong>Anegundi</strong>, the ancient settlement across the river.' },
-      { title: 'Hampi Cycling Day', desc: 'Rent a bicycle and explore at your own pace — cycling between ruins at dawn is among the most memorable experiences in India. Start before 7 AM.' },
-      { title: 'Hampi Photography Day', desc: 'Golden-hour light on Hampi\'s red-ochre ruins is extraordinary. Spend the full day photographing <strong>Vittala Temple, Achyutaraya Temple,</strong> and riverside ghats.' },
-      { title: 'Day Trip — Daroji Bear Sanctuary', desc: '~1h to <strong>Daroji Sloth Bear Sanctuary</strong> — one of the few places in the world to reliably spot sloth bears in the wild. Return to Hampi for sunset.' },
-      { title: 'Hampi Riverside Leisure', desc: 'Lazy morning at a riverside guesthouse. Afternoon: swim at a quiet stretch of the <strong>Tungabhadra</strong>, explore handicraft stalls, watch the sunset from the ghats.' },
-      { title: 'Hampi Depart → Bengaluru', desc: 'Final morning visit to any unseen ruins. Afternoon: overnight bus or hired car back to <strong>Bengaluru</strong> (6–7h). Arrive home with extraordinary memories.' },
+      { title: 'Mysuru Palace — The Crown Jewel', desc: 'The magnificent <strong>Mysuru Palace</strong> — one of India\'s most visited monuments. Book the 7 PM Sunday illumination (97,000 bulbs) if your visit falls on a weekend. Nearby Jaganmohan Palace and gallery.' },
+      { title: 'Chamundi Hills & Devaraja Market', desc: 'Morning: drive up to <strong>Chamundi Hills</strong> for panoramic views over Mysore and a visit to the ancient Chamundeshwari Temple. Afternoon: <strong>Devaraja Market</strong> — a riot of flowers, incense, and silk.' },
+      { title: 'Mysore Silk & Sandalwood', desc: 'Visit the <strong>Government Silk Weaving Factory</strong> (renowned Mysore silk sarees, the finest in India). Afternoon: <strong>Sandalwood Oil Factory</strong> and the Government Sandalwood Depot — unique to Mysore.' },
+      { title: 'Brindavan Gardens at Dusk', desc: 'An afternoon drive to <strong>Brindavan Gardens</strong> — terraced Mughal-style gardens below the Krishnaraja Sagar Dam. Famous for its illuminated musical fountain show at dusk. One of India\'s most celebrated gardens.' },
+      { title: 'Mysore Heritage Walk', desc: 'Walk the <strong>Mysore Heritage Circuit</strong> — St. Philomena\'s Cathedral (neo-Gothic, stunning interior), Lalitha Mahal Palace (now a heritage hotel, worth a high tea visit), and the tranquil Kukkarahalli Lake.' },
+      { title: 'Srirangapatna & Ranganathittu', desc: '~20km from Mysore. <strong>Srirangapatna</strong> — Tipu Sultan\'s island capital, with his summer palace Daria Daulat Bagh and the fortress where he fell. Then <strong>Ranganathittu Bird Sanctuary</strong> by boat.' },
+      { title: 'Mysore Zoo & Jayalakshmi Vilas', desc: '<strong>Mysore Zoo</strong> — one of India\'s oldest and most respected zoos. Afternoon: the opulent <strong>Jayalakshmi Vilas Mansion</strong> inside the University of Mysore campus, and the Folklore Museum.' },
+      { title: 'Mysore Yoga & Wellness Day', desc: 'Mysore is the world capital of Ashtanga yoga. Join a morning <strong>Ashtanga yoga class</strong> at one of the many shalas. Afternoon: Ayurvedic massage and oil treatment at a traditional wellness centre.' },
+      { title: 'Coorg Day Trip from Mysore', desc: '~2h drive from Mysore to <strong>Coorg (Kodagu)</strong> — the coffee capital of India. Visit a working estate, taste single-origin coffee, and see Abbey Falls. Return to Mysore by evening.' },
+      { title: 'Mysore Cuisine & Depart', desc: 'Final morning: breakfast at the legendary <strong>Hotel RRR</strong> for Mysore-style meals-on-banana-leaf. Pick up Mysore pak (the famous sweet invented here) and Mysore silk gifts. Return to Bengaluru (3h).' },
     ]
   },
 ];
@@ -556,14 +630,14 @@ const TRANSPORT_ROUTES = [
     ]
   },
   {
-    icon: '🚌', type: 'Bus / Coach', route: 'BLR → Hampi',
-    from: 'Bengaluru', to: 'Hampi',
-    duration: '~6–7h (overnight bus)', priceRange: 'CA$10 – CA$18',
-    priceNote: '~₹600–₹1,100 · AC sleeper overnight bus',
+    icon: '🚌', type: 'Bus / Train', route: 'BLR → Mysore',
+    from: 'Bengaluru', to: 'Mysore',
+    duration: '~3h (bus or train)', priceRange: 'CA$3 – CA$10',
+    priceNote: '~₹180–₹650 · KSRTC AC bus or Shatabdi Express',
     links: [
-      { label: 'RedBus', sub: 'Book AC sleeper bus', url: 'https://www.redbus.in/bus-tickets/bangalore-to-hampi' },
-      { label: 'KSRTC', sub: 'Karnataka state bus', url: 'https://www.ksrtc.in/' },
-      { label: 'Abhibus', sub: 'Compare operators', url: 'https://www.abhibus.com/bus/bangalore/hampi' },
+      { label: 'KSRTC Online', sub: 'Karnataka state AC buses', url: 'https://www.ksrtc.in/' },
+      { label: 'RedBus', sub: 'Compare all operators', url: 'https://www.redbus.in/bus-tickets/bangalore-to-mysore' },
+      { label: 'IRCTC Train', sub: 'Mysore Shatabdi / Express', url: 'https://www.irctc.co.in/' },
     ]
   },
 ];
@@ -601,7 +675,7 @@ const state = {};
 DESTINATIONS.forEach(d => { state[d.id] = d.defaultDays; });
 
 const DAILY_COSTS = {
-  bengaluru: 0, delhi: 65, agra: 60, jaipur: 55, udaipur: 55, hampi: 35
+  bengaluru: 0, delhi: 65, agra: 60, jaipur: 55, udaipur: 55, mysore: 40
 };
 // Fixed transport costs CAD (rough)
 const TRANSPORT_COST_CAD = 85; // BLR-DEL flight avg + trains
@@ -680,7 +754,7 @@ function updateControl(id) {
 }
 
 // ─── ITINERARY GENERATOR ─────────────────────────────────────────────────────
-const colorMap = { bengaluru:'#1A5C4A', delhi:'#8A4A1A', agra:'#7A5A1A', jaipur:'#B8400A', udaipur:'#1A5C4A', hampi:'#7A5A30' };
+const colorMap = { bengaluru:'#1A5C4A', delhi:'#8A4A1A', agra:'#7A5A1A', jaipur:'#B8400A', udaipur:'#1A5C4A', mysore:'#8A3A6A' };
 
 function renderItinerary() {
   const container = document.getElementById('itinDays');
@@ -700,8 +774,10 @@ function renderItinerary() {
 
   if (days.length === 0) {
     container.innerHTML = '<p style="color:rgba(244,235,216,.4);font-size:14px;">Add days to destinations above to generate your itinerary.</p>';
+    document.getElementById('exportBtns').style.display = 'none';
     return;
   }
+  document.getElementById('exportBtns').style.display = 'flex';
 
   const html = days.map((d, idx) => {
     const isLastDay = idx === days.length - 1;
@@ -733,6 +809,68 @@ function renderItinerary() {
     </div>`;
 }
 
+// ─── EXPORT PRINT ────────────────────────────────────────────────────────────
+function exportPrint() {
+  window.print();
+}
+
+function exportText() {
+  const days = [];
+  let globalDay = 1;
+  DESTINATIONS.forEach(dest => {
+    const numDays = state[dest.id];
+    if (numDays === 0) return;
+    for (let i = 0; i < numDays; i++) {
+      const act = dest.activities[i % dest.activities.length];
+      days.push({ dest, act, dayNum: globalDay++ });
+    }
+  });
+  if (days.length === 0) return;
+
+  const totalEst = estimatedCost();
+  let text = `🇮🇳 MY INDIA TRIP ITINERARY\n`;
+  text += `${'═'.repeat(40)}\n`;
+  text += `Total: ${days.length} days  |  Est. CA$${totalEst.toLocaleString()}\n`;
+  text += `Travel window: July–August 2026\n`;
+  text += `Home base: Bengaluru (free accommodation)\n`;
+  text += `${'═'.repeat(40)}\n\n`;
+
+  let currentDest = '';
+  days.forEach(d => {
+    if (d.dest.name !== currentDest) {
+      currentDest = d.dest.name;
+      text += `\n${d.dest.emoji} ${d.dest.name.toUpperCase()}\n${'─'.repeat(30)}\n`;
+    }
+    // Strip HTML tags from description
+    const cleanDesc = d.act.desc.replace(/<[^>]+>/g, '');
+    text += `Day ${d.dayNum}: ${d.act.title}\n${cleanDesc}\n\n`;
+  });
+
+  text += `${'═'.repeat(40)}\n`;
+  text += `💰 ESTIMATED COST BREAKDOWN\n`;
+  DESTINATIONS.forEach(dest => {
+    const numDays = state[dest.id];
+    if (numDays === 0) return;
+    const cost = numDays * (DAILY_COSTS[dest.id] || 0);
+    text += `  ${dest.name}: ${numDays} day${numDays!==1?'s':''} × CA$${DAILY_COSTS[dest.id]||0}/day = CA$${cost}\n`;
+  });
+  text += `  Flights & transport: ~CA$${TRANSPORT_COST_CAD}\n`;
+  text += `  TOTAL: ~CA$${totalEst.toLocaleString()}\n`;
+  text += `\nGenerated by India Trip Planner · Prices are estimates only\n`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.export-btn-copy');
+    const orig = btn.innerHTML;
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    btn.style.background = 'linear-gradient(135deg,#1A5C4A,#0F3D2C)';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2200);
+  }).catch(() => {
+    // Fallback: open in new tab
+    const w = window.open('', '_blank');
+    w.document.write('<pre style="font-family:monospace;padding:20px;white-space:pre-wrap">' + text.replace(/</g,'&lt;') + '</pre>');
+  });
+}
+
 // ─── NAV ─────────────────────────────────────────────────────────────────────
 function show(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
@@ -740,7 +878,7 @@ function show(id) {
   document.getElementById(id).classList.add('visible');
   const map = { planner:0, transport:1, north:2, south:3, monsoon:4 };
   document.querySelectorAll('.nav-btn')[map[id]].classList.add('active');
-  window.scrollTo({ top: document.querySelector('.nav-strip').offsetTop - 1, behavior: 'smooth' });
+  window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 1, behavior: 'smooth' });
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
