@@ -391,73 +391,109 @@ const DESTINATIONS = [
   {
     id: 'bengaluru', name: 'Bengaluru', emoji: '🏠', region: 'Karnataka — Your Home Base',
     rain: 'ok', rainLabel: '✅ Free Accommodation',
-    color: '#1A5C4A', defaultDays: 0, minDays: 0, maxDays: 3,
+    color: '#1A5C4A', defaultDays: 0, minDays: 0, maxDays: 30,
     costPerDay: 0, // home!
     activities: [
       { title: 'Home Base — Rest & Prep', desc: 'Relax at home, pack your bags, and get ready for the adventure. Visit <strong>Lalbagh Botanical Garden</strong> or Cubbon Park if time permits.' },
-      { title: 'Bengaluru Explore', desc: 'Visit <strong>ISKCON Temple, Tipu Sultan Palace</strong>, and the vibrant Chickpet market. Sample local cuisine at MTR or Vidyarthi Bhavan.' },
-      { title: 'Day Trip — Nandi Hills', desc: 'Early morning drive to <strong>Nandi Hills</strong> for sunrise views over Bengaluru, then back for your evening flight or departure.' },
+      { title: 'Bengaluru City Explore', desc: 'Visit <strong>ISKCON Temple, Tipu Sultan Palace</strong>, and the vibrant Chickpet market. Sample local cuisine at MTR or Vidyarthi Bhavan.' },
+      { title: 'Day Trip — Nandi Hills', desc: 'Early morning drive to <strong>Nandi Hills</strong> for sunrise views over Bengaluru. Back in time for lunch at home.' },
+      { title: 'Bengaluru Museums & Art', desc: 'Visit <strong>Visvesvaraya Industrial Museum</strong>, National Gallery of Modern Art, and Chitrakala Parishath art gallery.' },
+      { title: 'Day Trip — Kabini Wildlife', desc: 'Early start to <strong>Kabini National Park</strong> for morning and evening safaris — elephant herds in monsoon green.' },
+      { title: 'Day Trip — Mysore Palace', desc: 'Drive to <strong>Mysuru Palace</strong> (3h). Explore the palace, Chamundi Hills, and Devaraja Market. Return to Bengaluru by evening.' },
+      { title: 'Bengaluru Food & Culture', desc: 'Explore <strong>VV Puram Food Street</strong> for local snacks, visit Bannerghatta Biological Park, and end the evening on Brigade Road.' },
+      { title: 'Day Trip — Shivanasamudra Falls', desc: 'Drive 2h to the spectacular <strong>Shivanasamudra waterfalls</strong> — at their most dramatic in monsoon season. Return by evening.' },
+      { title: 'Bengaluru Heritage Walks', desc: 'Explore the heritage lanes of <strong>Malleswaram</strong>, Basavanagudi, and old Pete (Bengaluru\'s historic market district).' },
+      { title: 'Day Trip — Hampi Express', desc: 'Overnight bus or early drive to <strong>Hampi</strong> for a quick 1-day rush through the UNESCO ruins. Return by overnight bus.' },
     ]
   },
   {
     id: 'delhi', name: 'Delhi', emoji: '🔱', region: 'Delhi NCR',
     rain: 'warn', rainLabel: '⚠️ Moderate Rain — Plan AM',
-    color: '#8A4A1A', defaultDays: 2, minDays: 0, maxDays: 5,
+    color: '#8A4A1A', defaultDays: 2, minDays: 0, maxDays: 30,
     costPerDay: 65, // CAD/day hotel+food estimate
     activities: [
-      { title: 'Fly BLR → DEL · Old Delhi', desc: 'Morning flight from Bengaluru (BLR→DEL, ~2h 45m). Afternoon: <strong>Red Fort and Chandni Chowk</strong> rickshaw ride, Spice Market. Dinner at a rooftop in CP.' },
-      { title: 'New Delhi Monuments', desc: '<strong>India Gate, Humayun\'s Tomb, Qutub Minar.</strong> Afternoon: National Museum or Lodhi Art District street murals. Plan outdoors before noon to beat afternoon showers.' },
-      { title: 'Delhi Deeper Dive', desc: '<strong>Jama Masjid</strong> at dawn, Hauz Khas Village for lunch. Afternoon: <strong>Akshardham Temple</strong> and serene Lodhi Garden. Delhi Metro makes all of this easy.' },
-      { title: 'Delhi Day Trip', desc: 'Optional day trip to <strong>Agra via Shatabdi</strong> (departs 6 AM, arrives 8:15 AM) for Taj Mahal, then return. Or explore Mehrauli and the Hauz Khas complex.' },
-      { title: 'Delhi Leisure & Depart', desc: 'Morning at leisure in Connaught Place. Browse the underground Palika Bazaar for souvenirs. Afternoon departure toward Agra or Jaipur.' },
+      { title: 'Fly BLR → DEL · Old Delhi Arrival', desc: 'Morning flight from Bengaluru (BLR→DEL, ~2h 45m). Afternoon: <strong>Red Fort and Chandni Chowk</strong> rickshaw ride, Spice Market. Dinner at a rooftop in CP.' },
+      { title: 'New Delhi Monuments', desc: '<strong>India Gate, Humayun\'s Tomb, Qutub Minar.</strong> Afternoon: National Museum or Lodhi Art District. Plan outdoors before noon to beat afternoon showers.' },
+      { title: 'Delhi Deeper Dive', desc: '<strong>Jama Masjid</strong> at dawn, Hauz Khas Village for lunch. Afternoon: <strong>Akshardham Temple</strong> and Lodhi Garden. Delhi Metro makes all of this easy.' },
+      { title: 'Day Trip — Agra & Taj Mahal', desc: 'Shatabdi departs 6 AM, arrives Agra 8:15 AM. <strong>Taj Mahal at sunrise</strong>, Agra Fort, back to Delhi by evening.' },
+      { title: 'Delhi Craft & Food Walk', desc: '<strong>Dilli Haat</strong> craft market, Karol Bagh street food tour, and Sarojini Nagar evening market for clothes and bargains.' },
+      { title: 'Day Trip — Mathura & Vrindavan', desc: '3h from Delhi. <strong>Mathura</strong> (birthplace of Lord Krishna) and <strong>Vrindavan\'s</strong> colourful temples — a vibrant cultural contrast. Return by evening.' },
+      { title: 'Delhi Photography Day', desc: 'Early morning at <strong>Humayun\'s Tomb</strong> for soft light. Afternoon: the photogenic lanes of <strong>Nizamuddin Dargah</strong> and Mehrauli Archaeological Park.' },
+      { title: 'Delhi Modern & Contemporary', desc: '<strong>National Gallery of Modern Art</strong>, Indira Gandhi Memorial, and the striking Lotus Temple (Bahá\'í House of Worship).' },
+      { title: 'Day Trip — Sariska Tiger Reserve', desc: '~3h to <strong>Sariska National Park</strong> in Rajasthan for a morning jeep safari. One of the closest tiger reserves to Delhi.' },
+      { title: 'Delhi Hidden Gems', desc: 'Explore <strong>Agrasen ki Baoli</strong> (stepwell), Janpath flea market, and the colonial grandeur of Connaught Place and Lutyens\' Delhi.' },
     ]
   },
   {
     id: 'agra', name: 'Agra & Taj Mahal', emoji: '🕌', region: 'Uttar Pradesh',
     rain: 'warn', rainLabel: '⚠️ Moderate Rain — Plan AM',
-    color: '#7A5A1A', defaultDays: 1, minDays: 0, maxDays: 3,
+    color: '#7A5A1A', defaultDays: 1, minDays: 0, maxDays: 30,
     costPerDay: 60,
     activities: [
-      { title: 'Taj Mahal at Sunrise + Agra Fort', desc: 'Board 6:00 AM Shatabdi from Delhi, arrive 8:15 AM. Head directly to the <strong>Taj Mahal</strong> for the golden morning light before crowds. Afternoon: <strong>Agra Fort.</strong>' },
-      { title: 'Agra Deep Dive', desc: 'Morning: <strong>Itmad-ud-Daula</strong> (Baby Taj) and Mehtab Bagh across the river for a different angle of the Taj. Afternoon: Agra\'s Kinari Bazaar for marble inlay souvenirs.' },
-      { title: 'Moonrise Taj + Fatehpur Sikri', desc: 'Morning: <strong>Fatehpur Sikri</strong> (Akbar\'s hauntingly beautiful abandoned capital, 40km from Agra). Return for an optional moonrise Taj Mahal viewing if full moon aligns.' },
+      { title: 'Taj Mahal at Sunrise + Agra Fort', desc: 'Arrive from Delhi. Head directly to the <strong>Taj Mahal</strong> for golden morning light before crowds. Afternoon: <strong>Agra Fort</strong> — Mughal seat of power for generations.' },
+      { title: 'Agra Deep Dive', desc: 'Morning: <strong>Itmad-ud-Daula</strong> (Baby Taj) and Mehtab Bagh for a riverside Taj view. Afternoon: Agra\'s Kinari Bazaar for marble inlay souvenirs.' },
+      { title: 'Fatehpur Sikri Day', desc: '<strong>Fatehpur Sikri</strong> — Akbar\'s hauntingly beautiful abandoned Mughal capital, 40km from Agra. Spend the morning among its red sandstone palaces.' },
+      { title: 'Taj by Moonlight', desc: 'The Taj Mahal is open on full moon nights (ticketed). Morning: revisit the Taj at dawn for different light and mood. Evening: moonrise from Mehtab Bagh garden.' },
+      { title: 'Agra Crafts & Cuisine', desc: 'Visit local <strong>marble inlay workshops</strong> (pietra dura) to see artisans at work. Afternoon: Agra\'s famous petha sweets and Mughlai food tour along Sadar Bazaar.' },
+      { title: 'Sikandra — Akbar\'s Tomb', desc: '<strong>Sikandra</strong> — the magnificent tomb of Emperor Akbar (8km from Agra). Also explore Ram Bagh — the oldest Mughal garden in India.' },
+      { title: 'Agra Leisure & Photography', desc: 'Relaxed morning at the hotel pool. Afternoon: golden-hour photography from Mehtab Bagh — the best non-ticketed Taj Mahal viewpoint across the river.' },
+      { title: 'Day Trip — Mathura', desc: '~1h from Agra to <strong>Mathura</strong> (birthplace of Lord Krishna) and <strong>Vrindavan</strong>. Colourful temple culture completely unlike the Mughal aesthetic of Agra.' },
+      { title: 'Agra Fort Deeper Exploration', desc: 'Spend a full second morning at <strong>Agra Fort</strong> — exploring the Diwan-i-Am, Diwan-i-Khas, Musamman Burj (where Shah Jahan spent his last years gazing at the Taj).' },
+      { title: 'Agra Depart', desc: 'Final sunrise at the Taj (always different!). Pick up last-minute marble souvenirs. Depart by train to Jaipur or back to Delhi.' },
     ]
   },
   {
     id: 'jaipur', name: 'Jaipur', emoji: '🌸', region: 'Rajasthan — Pink City',
     rain: 'ok', rainLabel: '✅ Low Rain — Desert Climate',
-    color: '#B8400A', defaultDays: 2, minDays: 0, maxDays: 5,
+    color: '#B8400A', defaultDays: 2, minDays: 0, maxDays: 30,
     costPerDay: 55,
     activities: [
-      { title: 'Amber Fort + Nahargarh Sunset', desc: 'Morning: <strong>Amber Fort</strong> (jeep ride up, stunning hilltop views). Afternoon: <strong>Hawa Mahal</strong> and City Palace. Evening: <strong>Nahargarh Fort</strong> for sunset over the Pink City.' },
-      { title: 'City Palace + Bazaars', desc: 'Morning: <strong>City Palace Museum</strong> and Jantar Mantar astronomical observatory. Afternoon: Johari Bazaar for gems, Bapu Bazaar for block-printed textiles. Try a Rajasthani thali dinner.' },
-      { title: 'Jaipur Off the Beaten Path', desc: '<strong>Panna Meena Ka Kund</strong> (stunning stepwell, usually uncrowded). Afternoon: <strong>Galta Ji Monkey Temple</strong> and Albert Hall Museum.' },
-      { title: 'Jaipur Day Trip — Ajmer & Pushkar', desc: '2h drive to <strong>Pushkar</strong> — sacred lake surrounded by 52 ghats and 400 temples. The brahma temple here is the only one in the world. Return to Jaipur by evening.' },
-      { title: 'Jaipur Leisure + Depart', desc: 'Morning cooking class or block-printing workshop. Afternoon: last browse of Tripolia Bazaar. Depart to Udaipur by train or hired car.' },
+      { title: 'Amber Fort + Nahargarh Sunset', desc: 'Morning: <strong>Amber Fort</strong> (jeep ride up, stunning hilltop views). Afternoon: <strong>Hawa Mahal</strong> and City Palace facade. Evening: <strong>Nahargarh Fort</strong> for panoramic sunset.' },
+      { title: 'City Palace + Jantar Mantar', desc: 'Morning: <strong>City Palace Museum</strong>. Afternoon: <strong>Jantar Mantar</strong> astronomical observatory (UNESCO). Evening: Rajasthani thali dinner at a heritage haveli.' },
+      { title: 'Jaipur Stepwells & Hidden Gems', desc: '<strong>Panna Meena Ka Kund</strong> stepwell (uncrowded, photogenic). Afternoon: <strong>Galta Ji Monkey Temple</strong> and Albert Hall Museum.' },
+      { title: 'Day Trip — Pushkar', desc: '2h to <strong>Pushkar</strong> — sacred lake with 52 ghats and 400 temples. The only Brahma Temple in the world. Return to Jaipur by evening.' },
+      { title: 'Jaipur Textile & Craft Day', desc: 'Morning: <strong>block-printing workshop</strong> in Sanganer village. Afternoon: gem-cutting factories, Johari Bazaar for jewellery, Bapu Bazaar for textiles.' },
+      { title: 'Day Trip — Ranthambore Tiger Reserve', desc: '~3h to <strong>Ranthambore National Park</strong> — one of India\'s best spots for tiger sightings. Morning jeep safari. Return to Jaipur by evening.' },
+      { title: 'Jaipur Food & Street Walk', desc: '<strong>Chokhi Dhani</strong> ethnic village evening for Rajasthani culture. Morning: street food walk — pyaaz kachori, lassi, and mirchi bada at the old bazaars.' },
+      { title: 'Day Trip — Abhaneri Stepwell', desc: '1.5h to <strong>Chand Baori</strong> in Abhaneri — one of India\'s deepest and most stunning stepwells. Nearby Harshat Mata Temple.' },
+      { title: 'Jaipur Cooking Class & Spa', desc: 'Morning: hands-on <strong>Rajasthani cooking class</strong> — dal baati churma, ghewar, laal maas. Afternoon: traditional Ayurvedic massage at a heritage property.' },
+      { title: 'Jaipur Leisure + Depart', desc: 'Final shopping at Tripolia Bazaar for blue pottery. Afternoon: depart to Udaipur by train or hired car through the scenic Aravallis.' },
     ]
   },
   {
     id: 'udaipur', name: 'Udaipur', emoji: '⛵', region: 'Rajasthan — City of Lakes',
     rain: 'ok', rainLabel: '✅ Very Low Rain',
-    color: '#1A5C4A', defaultDays: 2, minDays: 0, maxDays: 5,
+    color: '#1A5C4A', defaultDays: 2, minDays: 0, maxDays: 30,
     costPerDay: 55,
     activities: [
-      { title: 'Lake Pichola at Sunset + Ghats', desc: 'Arrive afternoon. Take an evening <strong>boat ride on Lake Pichola</strong> as the City Palace is lit at sunset — one of India\'s most magical sights. Dinner at a rooftop haveli restaurant.' },
-      { title: 'City Palace + Old City', desc: 'Morning: <strong>City Palace Museum</strong> (opens 9 AM). Afternoon: <strong>Jagdish Temple</strong>, Saheliyon-ki-Bari garden, and the narrow lanes of the old city. Evening: folk dance show at Bagore-ki-Haveli.' },
-      { title: 'Fateh Sagar + Sajjangarh', desc: 'Morning: <strong>Fateh Sagar Lake</strong> boat ride and Nehru Garden. Afternoon: drive up to <strong>Sajjangarh Monsoon Palace</strong> — extraordinary hilltop views over all of Udaipur at dusk.' },
-      { title: 'Udaipur Artisan Day', desc: 'Morning: <strong>Shilpgram</strong> artisan village, traditional Rajasthani crafts and music. Afternoon: Ayurvedic massage at a heritage haveli spa. Blue pottery shopping.' },
-      { title: 'Udaipur Leisure + Depart', desc: 'Final morning stroll at the ghats, last blue pottery and miniature painting shopping. Afternoon: fly <strong>UDR → BLR</strong> (~1h 45m direct to Bengaluru — home!).' },
+      { title: 'Lake Pichola at Sunset + Arrival', desc: 'Arrive afternoon. Evening <strong>boat ride on Lake Pichola</strong> as the City Palace glows at sunset — one of India\'s most magical sights. Rooftop haveli dinner.' },
+      { title: 'City Palace + Old City Lanes', desc: 'Morning: <strong>City Palace Museum</strong> (opens 9 AM). Afternoon: <strong>Jagdish Temple</strong>, Saheliyon-ki-Bari garden, and the old city\'s winding lanes.' },
+      { title: 'Fateh Sagar + Sajjangarh Palace', desc: 'Morning: <strong>Fateh Sagar Lake</strong> boat ride. Afternoon: drive to <strong>Sajjangarh Monsoon Palace</strong> — extraordinary hilltop views over Udaipur at dusk.' },
+      { title: 'Udaipur Artisan Village', desc: 'Morning: <strong>Shilpgram</strong> artisan village for Rajasthani crafts and folk music. Afternoon: Ayurvedic massage at a heritage spa. Blue pottery shopping.' },
+      { title: 'Day Trip — Kumbhalgarh Fort', desc: '~2h to <strong>Kumbhalgarh Fort</strong> — the world\'s second longest wall after the Great Wall of China. Spectacular hilltop location above the Aravallis.' },
+      { title: 'Day Trip — Ranakpur Temples', desc: '~2h to the extraordinary <strong>Ranakpur Jain Temples</strong> — 1,444 intricately carved marble pillars, no two alike. Among India\'s most breathtaking temples.' },
+      { title: 'Udaipur Cooking & Blue Pottery', desc: 'Morning: <strong>Rajasthani cooking class</strong> in a local home. Afternoon: visit the famous <strong>blue pottery studios</strong> and miniature painting galleries on Jagdish Temple Road.' },
+      { title: 'Day Trip — Chittorgarh Fort', desc: '~2.5h to the vast <strong>Chittorgarh Fort</strong> — the largest fort in India, with palaces, temples, and towers telling Rajput history.' },
+      { title: 'Lake Badi & Jag Mandir', desc: 'Morning: peaceful rowboat on <strong>Lake Badi</strong>. Afternoon: boat to the <strong>Jag Mandir island palace</strong> for high tea. Sunset from Ambrai Ghat.' },
+      { title: 'Udaipur Leisure + Fly Home', desc: 'Final morning stroll at the ghats, last blue pottery shopping. Afternoon: fly <strong>UDR → BLR</strong> (~1h 45m direct to Bengaluru — home!).' },
     ]
   },
   {
     id: 'hampi', name: 'Hampi', emoji: '🪨', region: 'Karnataka — 6–7h from BLR',
     rain: 'ok', rainLabel: '✅ Minimal Rain Jul–Aug',
-    color: '#7A5A30', defaultDays: 0, minDays: 0, maxDays: 3,
+    color: '#7A5A30', defaultDays: 0, minDays: 0, maxDays: 30,
     costPerDay: 35,
     activities: [
-      { title: 'Virupaksha Temple + Stone Chariot', desc: 'Drive or overnight bus from Bengaluru. Morning: <strong>Virupaksha Temple</strong> (still active, 7th century). Afternoon: the iconic <strong>Stone Chariot</strong> at Vittala Temple.' },
-      { title: 'Hampi Ruins Deep Dive', desc: '<strong>Lotus Mahal, Elephant Stables,</strong> and Hazara Rama Temple. Afternoon: coracle ride on the <strong>Tungabhadra River</strong> and boulder-hopping on the north bank.' },
-      { title: 'Hampi Sunrise + Matanga Hill', desc: 'Sunrise hike up <strong>Matanga Hill</strong> for 360° views over the entire ruins landscape — breathtaking at dawn. Visit Hemakuta Hill temples. Evening: return to Bengaluru overnight.' },
+      { title: 'Virupaksha Temple + Stone Chariot', desc: 'Arrive from Bengaluru. Morning: <strong>Virupaksha Temple</strong> (active since 7th century). Afternoon: the iconic <strong>Stone Chariot</strong> at Vittala Temple complex.' },
+      { title: 'Hampi Ruins Deep Dive', desc: '<strong>Lotus Mahal, Elephant Stables,</strong> Hazara Rama Temple. Afternoon: coracle ride on the <strong>Tungabhadra River</strong> and boulder-hopping on the north bank.' },
+      { title: 'Matanga Hill Sunrise', desc: 'Pre-dawn hike up <strong>Matanga Hill</strong> for 360° sunrise views over the entire ruins landscape. Visit Hemakuta Hill temples. Evening: Hampi Bazaar.' },
+      { title: 'Hampi Royal Enclosure', desc: 'Full morning in the <strong>Royal Enclosure</strong> — Mahanavami Dibba platform, Queen\'s Bath, and underground Prasanna Virupaksha Temple.' },
+      { title: 'Rock Climbing + Anegundi Village', desc: 'Morning: bouldering and <strong>rock climbing</strong> in Hampi\'s famous boulder fields. Afternoon: cross to <strong>Anegundi</strong>, the ancient settlement across the river.' },
+      { title: 'Hampi Cycling Day', desc: 'Rent a bicycle and explore at your own pace — cycling between ruins at dawn is among the most memorable experiences in India. Start before 7 AM.' },
+      { title: 'Hampi Photography Day', desc: 'Golden-hour light on Hampi\'s red-ochre ruins is extraordinary. Spend the full day photographing <strong>Vittala Temple, Achyutaraya Temple,</strong> and riverside ghats.' },
+      { title: 'Day Trip — Daroji Bear Sanctuary', desc: '~1h to <strong>Daroji Sloth Bear Sanctuary</strong> — one of the few places in the world to reliably spot sloth bears in the wild. Return to Hampi for sunset.' },
+      { title: 'Hampi Riverside Leisure', desc: 'Lazy morning at a riverside guesthouse. Afternoon: swim at a quiet stretch of the <strong>Tungabhadra</strong>, explore handicraft stalls, watch the sunset from the ghats.' },
+      { title: 'Hampi Depart → Bengaluru', desc: 'Final morning visit to any unseen ruins. Afternoon: overnight bus or hired car back to <strong>Bengaluru</strong> (6–7h). Arrive home with extraordinary memories.' },
     ]
   },
 ];
@@ -657,7 +693,7 @@ function renderItinerary() {
     if (numDays === 0) return;
     const acts = dest.activities;
     for (let i = 0; i < numDays; i++) {
-      const act = acts[Math.min(i, acts.length - 1)];
+      const act = acts[i % acts.length];
       days.push({ dest, act, dayNum: globalDay++, isLast: i === numDays - 1 });
     }
   });
