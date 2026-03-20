@@ -80,6 +80,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);
 .nav-btn.active::before{content:'';position:absolute;inset:-2px;border-radius:15px;background:linear-gradient(135deg,rgba(212,85,10,.4),transparent);z-index:-1;}
 .nav-btn.active::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid #D4550A;}
 .nav-hint{display:none;}
+.nav-divider{width:1px;background:rgba(255,255,255,.12);margin:4px 4px;flex-shrink:0;}
+.nav-month-toggle{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:11px;padding:4px;flex-shrink:0;}
+.nav-month-btn{padding:7px 16px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:all .22s;background:transparent;color:rgba(244,235,216,.45);white-space:nowrap;}
+.nav-month-btn:hover:not(.active){color:rgba(244,235,216,.75);background:rgba(255,255,255,.07);}
+.nav-month-btn.active{color:#fff;background:linear-gradient(135deg,#1A5C4A,#0F3D2C);box-shadow:0 2px 10px rgba(26,92,74,.4);}
+.nav-month-btn.aug.active{background:linear-gradient(135deg,#B8400A,#8A2A06);box-shadow:0 2px 10px rgba(184,64,10,.4);}
+@media(max-width:700px){.nav-divider{display:none;}.nav-month-toggle{margin-left:4px;}}
 
 /* SECTIONS */
 .section{display:none;padding:70px 24px;max-width:1100px;margin:0 auto;animation:fadeIn .5s ease;}
@@ -213,6 +220,47 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);
 /* CAD badge */
 .cad-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:100px;background:rgba(26,92,74,.15);border:1px solid rgba(26,92,74,.3);color:#1A5C4A;font-size:11px;font-weight:600;letter-spacing:1px;margin-bottom:20px;}
 
+/* MONTH TOGGLE */
+.month-toggle-wrap{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:44px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:16px;padding:6px;width:fit-content;margin-left:auto;margin-right:auto;}
+.month-btn{padding:12px 32px;border-radius:11px;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .28s cubic-bezier(.4,0,.2,1);color:rgba(244,235,216,.45);background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.month-btn .mb-month{font-size:15px;font-weight:800;}
+.month-btn .mb-verdict{font-size:9px;letter-spacing:1.5px;opacity:.7;}
+.month-btn.active{color:#fff;background:linear-gradient(135deg,#1A5C4A,#0F3D2C);box-shadow:0 5px 20px rgba(26,92,74,.4);}
+.month-btn.active.aug{background:linear-gradient(135deg,#B8400A,#8A2A06);box-shadow:0 5px 20px rgba(184,64,10,.45);}
+.month-btn:hover:not(.active){color:rgba(244,235,216,.75);background:rgba(255,255,255,.07);}
+.month-toggle-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(244,235,216,.35);text-align:center;margin-bottom:10px;}
+
+/* MONTH-AWARE WEATHER BADGE */
+.dest-weather{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.weather-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.3px;transition:all .3s;}
+.wc-green{background:rgba(26,92,74,.2);color:#7FCAB8;border:1px solid rgba(26,92,74,.35);}
+.wc-amber{background:rgba(184,137,42,.18);color:#D4B060;border:1px solid rgba(184,137,42,.3);}
+.wc-red{background:rgba(184,64,10,.15);color:#F0A070;border:1px solid rgba(184,64,10,.3);}
+
+/* COMPARISON PANEL */
+.compare-panel{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);margin-bottom:48px;}
+.compare-col{padding:28px 24px;}
+.compare-col.jul{background:linear-gradient(160deg,#0A2318,#0C1C10);}
+.compare-col.aug{background:linear-gradient(160deg,#1A0C06,#22100A);}
+.compare-col-head{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08);}
+.compare-month{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;}
+.compare-col.jul .compare-month{color:#7FCAB8;}
+.compare-col.aug .compare-month{color:#F0A070;}
+.compare-verdict-badge{padding:4px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;}
+.cvb-better{background:rgba(26,92,74,.3);color:#7FCAB8;border:1px solid rgba(26,92,74,.4);}
+.cvb-good{background:rgba(184,137,42,.2);color:#D4B060;border:1px solid rgba(184,137,42,.3);}
+.compare-dest-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.compare-dest-row:last-child{border:none;}
+.cdr-name{font-size:13px;color:rgba(244,235,216,.7);}
+.cdr-chip{padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;}
+.cdr-dry{background:rgba(26,92,74,.25);color:#7FCAB8;}
+.cdr-mild{background:rgba(184,137,42,.2);color:#D4B060;}
+.cdr-wet{background:rgba(184,64,10,.2);color:#F0A080;}
+.compare-cost-row{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);}
+.ccr-label{font-size:11px;color:rgba(244,235,216,.4);text-transform:uppercase;letter-spacing:1px;}
+.ccr-val{font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(244,235,216,.9);}
+@media(max-width:560px){.compare-panel{grid-template-columns:1fr;} .month-btn{padding:10px 22px;}}
+
 footer{background:var(--deep);color:rgba(244,235,216,.35);text-align:center;padding:44px 24px;font-size:13px;line-height:1.7;}
 footer strong{color:var(--gold);font-weight:500;}
 
@@ -276,6 +324,11 @@ footer strong{color:var(--gold);font-weight:500;}
     <button class="nav-btn" onclick="show('monsoon')">
       <span class="nav-icon">🌦️</span><span class="nav-label">Monsoon Guide</span>
     </button>
+    <div class="nav-divider"></div>
+    <div class="nav-month-toggle">
+      <button class="nav-month-btn active" id="btnJuly" onclick="setMonth('july')">☁️ July</button>
+      <button class="nav-month-btn aug" id="btnAug" onclick="setMonth('august')">🌤 August</button>
+    </div>
   </nav>
 </div>
 
@@ -283,11 +336,11 @@ footer strong{color:var(--gold);font-weight:500;}
 <div id="planner" class="section visible">
   <div class="section-label">Custom Trip Builder</div>
   <h2 class="section-title">Build Your<br><em>Perfect Itinerary</em></h2>
-  <p class="section-intro">Drag the sliders or tap +/− to set how many days you want at each destination. Your personalised day-by-day itinerary generates instantly below.</p>
+  <p class="section-intro">Use the <strong>July / August toggle</strong> in the nav bar above to switch months — weather, costs and tips update across the entire site instantly.</p>
 
   <div class="planner-wrap">
     <div class="planner-title">Choose Your Days</div>
-    <div class="planner-sub">Tap + or − to adjust days at each destination. Minimum 0 days (skip it), maximum 5.</div>
+    <div class="planner-sub" id="plannerSub">Tap + or − to adjust days at each destination. Travelling in <strong style="color:var(--gold)" id="plannerMonthLabel">July 2026</strong> — peak monsoon.</div>
 
     <div class="dest-controls" id="destControls"></div>
 
@@ -328,7 +381,7 @@ footer strong{color:var(--gold);font-weight:500;}
     <div class="banner-icon">💡</div>
     <div>
       <h3>Live Pricing Note</h3>
-      <p>Travel booking sites don't allow direct price scraping, so live fares can't be embedded directly. Instead, each card below has <strong>one-click links</strong> that open Google Flights, Skyscanner, or MakeMyTrip <strong>pre-filled with today's date and your route</strong> — so you always see current cheapest fares the moment you click. CAD estimates shown are typical July–August ranges.</p>
+      <p>Travel booking sites don't allow direct price scraping, so live fares can't be embedded directly. Each card below has <strong>one-click links</strong> that open Google Flights, Skyscanner, or MakeMyTrip pre-filled with your route. Prices shown are typical <span id="transportMonthLabel">July</span> ranges in CAD — <strong>toggle months in the nav above</strong> to see how fares compare.</p>
     </div>
   </div>
 
@@ -343,40 +396,15 @@ footer strong{color:var(--gold);font-weight:500;}
 <div id="north" class="section">
   <div class="section-label">North India Destinations</div>
   <h2 class="section-title">The Mughal Trail<br>& <em>Rajasthan</em></h2>
-  <p class="section-intro">From the iconic Taj Mahal to the lake city of Udaipur. Rajasthan is one of India's driest regions in July & August — ideal for your travel window.</p>
+  <p class="section-intro">From the iconic Taj Mahal to the lake city of Udaipur. Rajasthan is one of India's driest regions in both July and August — ideal for your travel window.</p>
 
-  <div class="banner banner-green">
+  <div class="banner banner-green" id="northBanner">
     <div class="banner-icon">✅</div>
-    <div><h3>July–August in Rajasthan</h3>
-    <p>Rajasthan's <strong>desert geography means significantly less rain</strong> than the rest of India during monsoon season. Udaipur and Jaipur receive only brief evening showers that cool the air without disrupting sightseeing. Off-peak crowds and <strong>hotel prices 30–50% lower</strong> than winter season.</p></div>
+    <div><h3 id="northBannerTitle">July–August in Rajasthan</h3>
+    <p id="northBannerText">Rajasthan's <strong>desert geography means significantly less rain</strong> than the rest of India. Udaipur and Jaipur receive only brief evening showers. Off-peak crowds and <strong>hotel prices 30–50% lower</strong> than winter season.</p></div>
   </div>
 
-  <div class="cards-grid">
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🕌</span><div class="card-name">Taj Mahal</div><div class="card-region">Agra, Uttar Pradesh</div><span class="rain-pill rain-mid">Moderate Rain ⚠️</span></div>
-      <div class="card-body"><p class="card-desc">One of the Seven Wonders of the World. This white marble mausoleum built by Emperor Shah Jahan glows differently every hour. Agra gets afternoon monsoon showers — plan your visit before 11 AM for the best conditions and golden morning light.</p>
-      <div class="card-tags"><span class="tag">UNESCO Heritage</span><span class="tag">7 Wonders</span><span class="tag">Sunrise Visit</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Entry (Indian)</span><span class="info-value">₹50 ≈ CA$0.80</span></div><div class="info-item"><span class="info-label">Best Time</span><span class="info-value">6–9 AM (sunrise)</span></div><div class="info-item"><span class="info-label">From Delhi</span><span class="info-value">3h Shatabdi train</span></div><div class="info-item"><span class="info-label">Closed</span><span class="info-value">Fridays only</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">⛵</span><div class="card-name">Udaipur</div><div class="card-region">Rajasthan — City of Lakes</div><span class="rain-pill rain-low">Low Rain ✓</span></div>
-      <div class="card-body"><p class="card-desc">India's most romantic city — Lake Pichola, the regal City Palace, and haveli-lined ghats. Rajasthan's desert geography keeps the monsoon mild here: short evening showers that cool the air. Perfect for July–August travel with beautiful greenery.</p>
-      <div class="card-tags"><span class="tag">City Palace</span><span class="tag">Lake Pichola</span><span class="tag">✅ Great Jul–Aug</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Very Low</span></div><div class="info-item"><span class="info-label">City Palace</span><span class="info-value">9 AM – 9 PM daily</span></div><div class="info-item"><span class="info-label">Airport</span><span class="info-value">UDR (direct to BLR)</span></div><div class="info-item"><span class="info-label">From Jaipur</span><span class="info-value">~5–6h train or road</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🌸</span><div class="card-name">Jaipur</div><div class="card-region">Rajasthan — Pink City</div><span class="rain-pill rain-low">Low Rain ✓</span></div>
-      <div class="card-body"><p class="card-desc">The walled Pink City — Amber Fort, Hawa Mahal, and vibrant gem bazaars. Perfectly placed between Agra and Udaipur. Like all Rajasthan, rainfall is minimal in July–August and tourist crowds are far smaller than peak winter season.</p>
-      <div class="card-tags"><span class="tag">Amber Fort</span><span class="tag">Hawa Mahal</span><span class="tag">✅ Great Jul–Aug</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Low — desert climate</span></div><div class="info-item"><span class="info-label">Airport</span><span class="info-value">JAI (Jaipur)</span></div><div class="info-item"><span class="info-label">From Agra</span><span class="info-value">~3h road or train</span></div><div class="info-item"><span class="info-label">To Udaipur</span><span class="info-value">~5–6h train or road</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🔱</span><div class="card-name">Old Delhi</div><div class="card-region">Delhi NCR</div><span class="rain-pill rain-mid">Moderate Rain ⚠️</span></div>
-      <div class="card-body"><p class="card-desc">Red Fort, Jama Masjid, and the labyrinthine lanes of Chandni Chowk — quintessential India. July–August brings afternoon showers to Delhi. Plan outdoor monuments for mornings; use Delhi's excellent Metro to move between sites in any weather.</p>
-      <div class="card-tags"><span class="tag">Red Fort</span><span class="tag">Chandni Chowk</span><span class="tag">Humayun's Tomb</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Moderate — plan AM</span></div><div class="info-item"><span class="info-label">Red Fort</span><span class="info-value">Sunrise–5:30 PM</span></div><div class="info-item"><span class="info-label">Entry (Indian)</span><span class="info-value">₹35 ≈ CA$0.56</span></div><div class="info-item"><span class="info-label">Transport</span><span class="info-value">Delhi Metro is great</span></div></div></div>
-    </div>
-  </div>
+  <div class="cards-grid" id="northCards"></div>
 </div>
 
 <!-- ══════════ SOUTH / NEAR BLR ══════════ -->
@@ -385,69 +413,77 @@ footer strong{color:var(--gold);font-weight:500;}
   <h2 class="section-title">Escapes<br><em>Near Bengaluru</em></h2>
   <p class="section-intro">Great day trips and weekend getaways within driving distance. Note: most South India hill stations are best avoided in July–August — Mysore and Kabini are your best bets.</p>
 
-  <div class="banner banner-amber">
+  <div class="banner banner-amber" id="southBanner">
     <div class="banner-icon">⚠️</div>
-    <div><h3>South India Monsoon Reality</h3>
-    <p>Bengaluru's neighbours experience the <strong>Southwest Monsoon heavily in July & August.</strong> Ooty, Coorg and Goa get very heavy rain. <strong>Best options right now: Mysore (moderate rain, all indoor sights accessible) and Kabini (light rain, spectacular wildlife).</strong> Save Ooty and Coorg for October–May.</p></div>
+    <div><h3 id="southBannerTitle">South India Monsoon Reality</h3>
+    <p id="southBannerText">Bengaluru's neighbours experience the <strong>Southwest Monsoon heavily in July & August.</strong> Ooty, Coorg and Goa get very heavy rain. <strong>Best options right now: Mysore (moderate rain, all indoor sights accessible) and Kabini (light rain, spectacular wildlife).</strong> Save Ooty and Coorg for October–May.</p></div>
   </div>
 
-  <div class="cards-grid">
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🏛</span><div class="card-name">Mysore</div><div class="card-region">Karnataka · 3h from BLR</div><span class="rain-pill rain-mid">Moderate Rain — OK</span></div>
-      <div class="card-body"><p class="card-desc">Home to one of India's most magnificent palaces — the Wadiyar dynasty's Indo-Saracenic masterpiece. On Sunday evenings, 97,000 light bulbs illuminate it to breathtaking effect. Moderate rain in July–August but all key sights (palace interiors, Chamundi Hills, Devaraja Market, Brindavan Gardens) are fully accessible. A perfect getaway from Bengaluru.</p>
-      <div class="card-tags"><span class="tag">Royal Palace</span><span class="tag">Sunday Illumination</span><span class="tag">Mysore Silk</span><span class="tag">Brindavan Gardens</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Moderate — manageable</span></div><div class="info-item"><span class="info-label">Palace Hours</span><span class="info-value">10 AM – 5:30 PM daily</span></div><div class="info-item"><span class="info-label">Entry (Indian)</span><span class="info-value">₹150 ≈ CA$2.40</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~145 km / 3h</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🐘</span><div class="card-name">Kabini & Nagarhole</div><div class="card-region">Karnataka · 4–5h from BLR</div><span class="rain-pill rain-mid">Light Rain ✓</span></div>
-      <div class="card-body"><p class="card-desc">South India's finest wildlife reserve. Huge elephant herds gather at the Kabini backwaters in July–August — sightings are spectacular and the forest is lush green. Light rains don't disrupt morning and evening safaris. Book resorts early.</p>
-      <div class="card-tags"><span class="tag">Tiger Reserve</span><span class="tag">Elephants</span><span class="tag">✅ Good Jul–Aug</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Rainfall Jul–Aug</span><span class="info-value">Light — scenic!</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~220 km / 4–5h</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🌄</span><div class="card-name">Ooty</div><div class="card-region">Nilgiris, Tamil Nadu · 5–6h</div><span class="rain-pill rain-high">Heavy Rain Jul–Aug ❌</span></div>
-      <div class="card-body"><p class="card-desc">The Queen of Hill Stations — UNESCO toy train, tea gardens, and cool misty mornings. Spectacular scenery but July–August brings very heavy rain to the Nilgiris. Roads can flood and visibility is near zero. Save for October–June.</p>
-      <div class="card-tags"><span class="tag">Toy Train</span><span class="tag">Tea Gardens</span><span class="tag">⚠️ Best Oct–June</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Best Season</span><span class="info-value">October – June</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~270 km / 5–6h</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">☕</span><div class="card-name">Coorg (Kodagu)</div><div class="card-region">Karnataka · 5h from BLR</div><span class="rain-pill rain-high">Very Heavy Rain ❌</span></div>
-      <div class="card-body"><p class="card-desc">India's coffee capital — misty estates, Abbey Falls, and Western Ghats trekking. July–August is peak monsoon in Coorg, one of Karnataka's wettest areas. Save for October–May when coffee estates are fragrant and roads are safe.</p>
-      <div class="card-tags"><span class="tag">Coffee Estates</span><span class="tag">Abbey Falls</span><span class="tag">⚠️ Best Oct–May</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Best Season</span><span class="info-value">October – May</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~250 km / 5h</span></div></div></div>
-    </div>
-    <div class="place-card">
-      <div class="card-header"><span class="card-emoji">🌊</span><div class="card-name">Goa</div><div class="card-region">Coastal Goa · 9–10h</div><span class="rain-pill rain-high">Peak Monsoon ❌</span></div>
-      <div class="card-body"><p class="card-desc">India's most famous beach destination — but July–August is peak monsoon. Most beach shacks close, seas are rough and unsafe. The Dudhsagar Waterfall is spectacular now though! Save the beaches for November–March.</p>
-      <div class="card-tags"><span class="tag">Beaches</span><span class="tag">Portuguese Heritage</span><span class="tag">⚠️ Best Nov–Mar</span></div>
-      <div class="card-info"><div class="info-item"><span class="info-label">Best Season</span><span class="info-value">November – March</span></div><div class="info-item"><span class="info-label">Distance</span><span class="info-value">~560 km / 9–10h</span></div></div></div>
-    </div>
-  </div>
+  <div class="cards-grid" id="southCards"></div>
 </div>
 
 <!-- ══════════ MONSOON GUIDE ══════════ -->
 <div id="monsoon" class="section">
-  <div class="section-label">July & August Weather</div>
-  <h2 class="section-title">Your <em>Monsoon</em><br>Planning Guide</h2>
-  <p class="section-intro">Exact rainfall expectations for every destination in July and August — plan with confidence.</p>
+  <div class="section-label">July vs August</div>
+  <h2 class="section-title">Weather &<br><em>Month Comparison</em></h2>
+  <p class="section-intro">See exactly how July and August compare for every destination on your trip — rainfall, temperatures, crowds, and our recommendation.</p>
 
-  <div class="monsoon-grid">
-    <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Udaipur</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-dry">JUL</div><div class="mc-label">Dry</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Dry</div></div></div><p class="drc-verdict"><strong>✅ Excellent.</strong> Desert climate, very little rain. Short evening showers possible but won't disrupt plans. Lush greenery, fewer tourists, 30–50% cheaper hotels.</p></div>
-    <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Jaipur</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-dry">JUL</div><div class="mc-label">Low</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Low</div></div></div><p class="drc-verdict"><strong>✅ Recommended.</strong> Desert geography keeps rain minimal. Brief cooling showers only. Amber Fort far less crowded than peak winter season.</p></div>
-    <div class="drc drc-amber"><div class="drc-head"><div class="drc-name">Mysore</div><div class="drc-dot dot-amber"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Moderate</div></div><div><div class="month-cell mc-mild">AUG</div><div class="mc-label">Moderate</div></div></div><p class="drc-verdict"><strong>⚠️ Fine for covered sights.</strong> Palace interiors, Chamundi Hills, Devaraja Market, and Brindavan Gardens are all accessible in moderate rain. Carry an umbrella.</p></div>
-    <div class="drc drc-amber"><div class="drc-head"><div class="drc-name">Delhi & Agra</div><div class="drc-dot dot-amber"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Moderate</div></div><div><div class="month-cell mc-mild">AUG</div><div class="mc-label">Moderate</div></div></div><p class="drc-verdict"><strong>⚠️ Manageable.</strong> Afternoon showers — plan monuments for 6–11 AM. Taj Mahal in monsoon mist is genuinely spectacular. High humidity.</p></div>
-    <div class="drc drc-green"><div class="drc-head"><div class="drc-name">Kabini Wildlife</div><div class="drc-dot dot-green"></div></div><div class="drc-months"><div><div class="month-cell mc-mild">JUL</div><div class="mc-label">Light</div></div><div><div class="month-cell mc-dry">AUG</div><div class="mc-label">Light</div></div></div><p class="drc-verdict"><strong>✅ Surprisingly great.</strong> Lush green forest, elephants gather at the backwaters. Morning & evening safaris largely unaffected by light rain.</p></div>
-    <div class="drc drc-red"><div class="drc-head"><div class="drc-name">Ooty / Coorg</div><div class="drc-dot dot-red"></div></div><div class="drc-months"><div><div class="month-cell mc-wet">JUL</div><div class="mc-label">Very Heavy</div></div><div><div class="month-cell mc-wet">AUG</div><div class="mc-label">Very Heavy</div></div></div><p class="drc-verdict"><strong>❌ Avoid Jul–Aug.</strong> Full Southwest Monsoon force. Roads flood, trekking impossible, near-zero visibility. Both are spectacular — save for Oct–May.</p></div>
-    <div class="drc drc-red"><div class="drc-head"><div class="drc-name">Goa</div><div class="drc-dot dot-red"></div></div><div class="drc-months"><div><div class="month-cell mc-wet">JUL</div><div class="mc-label">Peak</div></div><div><div class="month-cell mc-wet">AUG</div><div class="mc-label">Peak</div></div></div><p class="drc-verdict"><strong>❌ Skip Jul–Aug.</strong> Beach shacks closed, seas dangerous, heavy rain daily. Save Goa for November–March for the full experience.</p></div>
+  <!-- SIDE BY SIDE COMPARISON -->
+  <div class="compare-panel">
+    <div class="compare-col jul">
+      <div class="compare-col-head">
+        <div>
+          <div class="compare-month">☁️ July</div>
+          <div style="font-size:11px;color:rgba(244,235,216,.4);margin-top:3px;letter-spacing:1px;">Peak monsoon season</div>
+        </div>
+        <span class="compare-verdict-badge cvb-good">Doable</span>
+      </div>
+      <div class="compare-dest-row"><span class="cdr-name">🏠 Bengaluru</span><span class="cdr-chip cdr-mild">Light rain</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🔱 Delhi</span><span class="cdr-chip cdr-wet">Moderate–Heavy</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🕌 Agra (Taj)</span><span class="cdr-chip cdr-wet">Moderate–Heavy</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🌸 Jaipur</span><span class="cdr-chip cdr-mild">Low</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">⛵ Udaipur</span><span class="cdr-chip cdr-dry">Very Low</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🏛 Mysore</span><span class="cdr-chip cdr-wet">Moderate</span></div>
+      <div class="compare-cost-row">
+        <div><div class="ccr-label">Avg. humidity</div><div class="ccr-val">82%</div></div>
+        <div><div class="ccr-label">Hotel prices</div><div class="ccr-val">30–45% off</div></div>
+        <div><div class="ccr-label">Crowds</div><div class="ccr-val">Very low</div></div>
+      </div>
+    </div>
+    <div class="compare-col aug">
+      <div class="compare-col-head">
+        <div>
+          <div class="compare-month">🌤 August</div>
+          <div style="font-size:11px;color:rgba(244,235,216,.4);margin-top:3px;letter-spacing:1px;">Monsoon tapering off</div>
+        </div>
+        <span class="compare-verdict-badge cvb-better">✨ Recommended</span>
+      </div>
+      <div class="compare-dest-row"><span class="cdr-name">🏠 Bengaluru</span><span class="cdr-chip cdr-mild">Light rain</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🔱 Delhi</span><span class="cdr-chip cdr-mild">Moderate</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🕌 Agra (Taj)</span><span class="cdr-chip cdr-mild">Moderate</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🌸 Jaipur</span><span class="cdr-chip cdr-dry">Low</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">⛵ Udaipur</span><span class="cdr-chip cdr-dry">Very Low</span></div>
+      <div class="compare-dest-row"><span class="cdr-name">🏛 Mysore</span><span class="cdr-chip cdr-mild">Moderate</span></div>
+      <div class="compare-cost-row">
+        <div><div class="ccr-label">Avg. humidity</div><div class="ccr-val">74%</div></div>
+        <div><div class="ccr-label">Hotel prices</div><div class="ccr-val">25–40% off</div></div>
+        <div><div class="ccr-label">Crowds</div><div class="ccr-val">Low</div></div>
+      </div>
+    </div>
   </div>
 
+  <!-- DETAILED DESTINATION CARDS — driven by JS -->
+  <div id="monsoonCards" class="monsoon-grid"></div>
+
   <div style="background:var(--deep);border-radius:20px;padding:36px;color:var(--sand);">
-    <div class="section-label" style="color:var(--gold);margin-bottom:16px;">Practical Tips for July–August</div>
-    <div class="tips-grid">
-      <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">🌂</div><div class="tip-title" style="color:var(--sand)">Rain Gear</div><div class="tip-text" style="color:rgba(244,235,216,.6)">Compact umbrella and lightweight rain jacket are essential. Quick-dry synthetics beat cotton in high humidity.</div></div>
-      <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">🕐</div><div class="tip-title" style="color:var(--sand)">Morning First</div><div class="tip-text" style="color:rgba(244,235,216,.6)">In Delhi and Agra, plan outdoor monuments for 6–11 AM. Afternoon showers are common but short. Save museums for lunch hours.</div></div>
-      <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">💰</div><div class="tip-title" style="color:var(--sand)">Off-Peak Savings</div><div class="tip-text" style="color:rgba(244,235,216,.6)">July–August is shoulder season. Hotels in Jaipur and Udaipur are 30–50% cheaper. Monuments have much smaller crowds — great for photos.</div></div>
-      <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">📱</div><div class="tip-title" style="color:var(--sand)">Book Trains Early</div><div class="tip-text" style="color:rgba(244,235,216,.6)">Book Shatabdi trains on IRCTC.co.in at least 30 days ahead. Even in off-season they fill fast. Kabini wildlife resorts book out months in advance.</div></div>
+    <div class="section-label" style="color:var(--gold);margin-bottom:16px;" id="tipsMonthLabel">Practical Tips for July–August</div>
+    <div id="monthTipsContent">
+      <div class="tips-grid">
+        <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">🌂</div><div class="tip-title" style="color:var(--sand)">Rain Gear</div><div class="tip-text" style="color:rgba(244,235,216,.6)">Compact umbrella and lightweight rain jacket are essential. Quick-dry synthetics beat cotton in high humidity.</div></div>
+        <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">🕐</div><div class="tip-title" style="color:var(--sand)">Morning First</div><div class="tip-text" style="color:rgba(244,235,216,.6)">In Delhi and Agra, plan outdoor monuments for 6–11 AM. Afternoon showers are common but short. Save museums for lunch hours.</div></div>
+        <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">💰</div><div class="tip-title" style="color:var(--sand)">Off-Peak Savings</div><div class="tip-text" style="color:rgba(244,235,216,.6)">Both months are shoulder season — hotels 25–50% cheaper than winter peak. Monuments far less crowded, great for photos.</div></div>
+        <div class="tip-card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><div class="tip-icon">📱</div><div class="tip-title" style="color:var(--sand)">Book Trains Early</div><div class="tip-text" style="color:rgba(244,235,216,.6)">Book Shatabdi trains on IRCTC.co.in at least 30 days ahead. Even in off-season they fill fast. Kabini resorts book out months ahead.</div></div>
+      </div>
     </div>
   </div>
 </div>
@@ -460,6 +496,191 @@ footer strong{color:var(--gold);font-weight:500;}
 </footer>
 
 <script>
+// ─── MONTH STATE ─────────────────────────────────────────────────────────────
+let selectedMonth = 'july'; // 'july' | 'august'
+
+const MONTH_DATA = {
+  july: {
+    label: 'July 2026',
+    plannerNote: 'Travelling in <strong style="color:var(--gold)">July 2026</strong> — peak monsoon, most affordable.',
+    costMultiplier: 1.0,
+    departureBadge: '📆 Departs: July 2026',
+    northBannerText: 'Rajasthan\'s <strong>desert geography means significantly less rain</strong> than the rest of India. Udaipur and Jaipur receive only brief evening showers. Off-peak crowds and <strong>hotel prices 30–50% lower</strong> than winter. Delhi & Agra have heavier rain — plan mornings for outdoor sights.',
+    southBannerText: 'In July, Bengaluru\'s neighbours are in <strong>peak Southwest Monsoon.</strong> Ooty, Coorg and Goa are very wet. <strong>Best options: Mysore (covered sights accessible) and Kabini (light rain, great wildlife).</strong> Save Ooty and Coorg for October–May.',
+    northCards: [
+      { emoji:'🕌', name:'Taj Mahal', region:'Agra, Uttar Pradesh', pillClass:'rain-high', pill:'Heavy Rain ⚠️ July', desc:'July is Agra\'s wettest month. The Taj in monsoon mist is genuinely dramatic — but plan your visit before 10 AM. Afternoon thunderstorms are common. Fewer crowds than any other time of year.', tags:['UNESCO Heritage','7 Wonders','Go before 10 AM'], info:[['Entry (Indian)','₹50 ≈ CA$0.80'],['Best Time','6–10 AM only'],['From Delhi','3h Shatabdi train'],['Closed','Fridays only']] },
+      { emoji:'⛵', name:'Udaipur', region:'Rajasthan — City of Lakes', pillClass:'rain-low', pill:'Very Low Rain ✓', desc:'July is excellent for Udaipur. Lake Pichola fills to the brim and the city turns lush green — a rarely-seen Rajasthan. Desert climate keeps the monsoon mild: brief evening showers only.', tags:['City Palace','Lake Pichola','✅ Best July option'], info:[['Rainfall July','Very Low — desert'],['City Palace','9 AM – 9 PM daily'],['Airport','UDR (direct to BLR)'],['From Jaipur','~5–6h train or road']] },
+      { emoji:'🌸', name:'Jaipur', region:'Rajasthan — Pink City', pillClass:'rain-mid', pill:'Low–Moderate Rain', desc:'Jaipur in July is underrated. Brief evening showers cool the desert air. Amber Fort has the fewest visitors of the year. The landscape around the city turns a rare lush green — beautiful for photos.', tags:['Amber Fort','Hawa Mahal','Very few crowds'], info:[['Rainfall July','Low — desert climate'],['Airport','JAI (Jaipur)'],['From Agra','~3h road or train'],['To Udaipur','~5–6h train or road']] },
+      { emoji:'🔱', name:'Old Delhi', region:'Delhi NCR', pillClass:'rain-high', pill:'Heavy Rain ⚠️ July', desc:'July is Delhi\'s heaviest monsoon month — thunderstorms, flooding possible. But the Red Fort and monuments are still accessible if you go early morning. Delhi Metro runs in any weather. Factor in extra travel time.', tags:['Red Fort','Chandni Chowk','Go early morning'], info:[['Rainfall July','Heavy — plan 6–10 AM'],['Red Fort','Opens at sunrise'],['Entry (Indian)','₹35 ≈ CA$0.56'],['Transport','Delhi Metro runs all day']] },
+    ],
+    southCards: [
+      { emoji:'🏛', name:'Mysore', region:'Karnataka · 3h from BLR', pillClass:'rain-mid', pill:'Moderate Rain', desc:'Moderate July rain in Mysore — all indoor sights work perfectly. Palace interiors, Silk Weaving Factory, Devaraja Market, and Chamundi Hills temple are all accessible. The city looks beautifully green.', tags:['Royal Palace','Sunday Illumination','Mysore Silk'], info:[['Rainfall July','Moderate — manageable'],['Palace Hours','10 AM – 5:30 PM daily'],['Entry (Indian)','₹150 ≈ CA$2.40'],['Distance','~145 km / 3h']] },
+      { emoji:'🐘', name:'Kabini & Nagarhole', region:'Karnataka · 4–5h from BLR', pillClass:'rain-mid', pill:'Light Rain ✓', desc:'July at Kabini is surprisingly good — the forest is lush and dramatic, and elephant herds gather at the backwaters. Light rain doesn\'t stop morning and evening safaris. Book resorts well in advance.', tags:['Tiger Reserve','Elephants','✅ Great in July'], info:[['Rainfall July','Light — lush forest'],['Safaris','6–9 AM & 4–6 PM'],['Distance','~220 km / 4–5h'],['Tip','Book 2 months ahead']] },
+      { emoji:'🌄', name:'Ooty', region:'Nilgiris, Tamil Nadu · 5–6h', pillClass:'rain-high', pill:'Very Heavy Rain ❌', desc:'July is Ooty\'s wettest month — heavy rain, misty visibility, and flooded mountain roads. The scenery is strikingly green but impractical for travel. Save Ooty for October to June.', tags:['Toy Train','Tea Gardens','⚠️ Save for Oct–Jun'], info:[['Best Season','October – June'],['July Rainfall','Very Heavy'],['Distance','~270 km / 5–6h'],['Toy Train','Often cancelled in rain']] },
+      { emoji:'☕', name:'Coorg (Kodagu)', region:'Karnataka · 5h from BLR', pillClass:'rain-high', pill:'Peak Monsoon ❌', desc:'Coorg in July receives some of Karnataka\'s highest rainfall — waterfalls spectacular but roads dangerous, trekking impossible, and estates are muddy. Come back October to May.', tags:['Coffee Estates','Abbey Falls','⚠️ Save for Oct–May'], info:[['Best Season','October – May'],['July Rainfall','Very Heavy / Peak'],['Distance','~250 km / 5h'],['Nearest Town','Madikeri']] },
+      { emoji:'🌊', name:'Goa', region:'Coastal Goa · 9–10h', pillClass:'rain-high', pill:'Peak Monsoon ❌', desc:'July is Goa\'s peak monsoon — beach shacks closed, seas dangerous for swimming, roads flooded. Dudhsagar Falls is at maximum power though! Save beach Goa for November to March.', tags:['Beaches','Portuguese Heritage','⚠️ Best Nov–Mar'], info:[['Best Season','November – March'],['July Rainfall','Peak Monsoon'],['Distance','~560 km / 9–10h'],['Note','Most shacks are closed']] },
+    ],
+    destinations: {
+      bengaluru: { rain:'ok', rainLabel:'✅ Light Rain', temp:'24–29°C', humidity:'High', verdict:'Home base — comfortable indoors. Light showers, green city.' },
+      delhi:     { rain:'warn', rainLabel:'⚠️ Moderate–Heavy', temp:'29–35°C', humidity:'Very High', verdict:'Heaviest month. Plan all outdoor sights before 11 AM. Sudden downpours.' },
+      agra:      { rain:'warn', rainLabel:'⚠️ Moderate–Heavy', temp:'29–34°C', humidity:'Very High', verdict:'July is Agra\'s wettest month. Sunrise visits still work well. Marble looks dramatic in mist.' },
+      jaipur:    { rain:'ok', rainLabel:'🌦 Low–Moderate', temp:'28–35°C', humidity:'Moderate', verdict:'Desert keeps rain low. Brief evening showers only. Lush green Rajasthan scenery.' },
+      udaipur:   { rain:'ok', rainLabel:'✅ Very Low', temp:'26–33°C', humidity:'Moderate', verdict:'Best July destination. Lake fills beautifully, greenery at peak, very few tourists.' },
+      mysore:    { rain:'warn', rainLabel:'⚠️ Moderate', temp:'22–28°C', humidity:'High', verdict:'Moderate rain but all key indoor sights (palace, silk factory) fully accessible.' },
+    },
+    monsoonCards: [
+      { name:'Udaipur', drc:'drc-green', dot:'dot-green', rain:'Very Low', level:'mc-dry', verdict:'<strong>✅ Excellent in July.</strong> Desert climate keeps rain minimal even in peak monsoon. Lake Pichola fills to the brim — the most beautiful time to see the city.' },
+      { name:'Jaipur', drc:'drc-green', dot:'dot-green', rain:'Low', level:'mc-mild', verdict:'<strong>✅ Good in July.</strong> Rain is brief and evening-only in Rajasthan\'s desert. Amber Fort looks spectacular against stormy skies.' },
+      { name:'Delhi & Agra', drc:'drc-red', dot:'dot-red', rain:'Heavy', level:'mc-wet', verdict:'<strong>⚠️ July is the hardest month.</strong> Heaviest rainfall of the year. Taj Mahal in rain mist is magical but plan EVERY outdoor visit before 11 AM.' },
+      { name:'Mysore', drc:'drc-amber', dot:'dot-amber', rain:'Moderate', level:'mc-mild', verdict:'<strong>⚠️ Manageable July.</strong> Consistent moderate rain. All palace interiors, Devaraja Market, and Brindavan Gardens work well. Umbrella essential.' },
+      { name:'Kabini Wildlife', drc:'drc-green', dot:'dot-green', rain:'Light', level:'mc-mild', verdict:'<strong>✅ Good in July.</strong> Forest is lush green. Elephant herds at Kabini backwaters — July sightings are spectacular. Safaris run in light rain.' },
+      { name:'Ooty / Coorg', drc:'drc-red', dot:'dot-red', rain:'Very Heavy', level:'mc-wet', verdict:'<strong>❌ Avoid in July.</strong> Peak Southwest Monsoon — heaviest rainfall of the year. Roads flood, visibility near zero. Save for October–May.' },
+      { name:'Goa', drc:'drc-red', dot:'dot-red', rain:'Peak Monsoon', level:'mc-wet', verdict:'<strong>❌ Skip in July.</strong> Beach shacks closed, rough seas, heavy rain daily. Dudhsagar Falls spectacular but beach season is totally over.' },
+    ]
+  },
+  august: {
+    label: 'August 2026',
+    plannerNote: 'Travelling in <strong style="color:#F0A070">August 2026</strong> — ✨ recommended month, monsoon tapering.',
+    costMultiplier: 1.08,
+    departureBadge: '📆 Departs: August 2026',
+    northBannerText: 'August is the <strong>recommended month</strong> for North India. Monsoon tapering means Delhi & Agra have noticeably calmer afternoons. Rajasthan is lush and green with very little disruption. <strong>Hotel prices 25–40% below peak season</strong> and crowds are at their lowest.',
+    southBannerText: 'August is <strong>slightly better than July</strong> in South India. Rain is easing across most destinations. Mysore is excellent — late August brings the start of Dasara preparations. Kabini is at its peak for wildlife. Ooty, Coorg, and Goa are still best avoided until October.',
+    northCards: [
+      { emoji:'🕌', name:'Taj Mahal', region:'Agra, Uttar Pradesh', pillClass:'rain-mid', pill:'Moderate Rain ⚠️ Aug', desc:'August is noticeably better than July in Agra. Morning visits to the Taj are often completely clear. Afternoon showers remain possible but shorter and less intense. The marble glows dramatically.', tags:['UNESCO Heritage','7 Wonders','Sunrise Visit'], info:[['Entry (Indian)','₹50 ≈ CA$0.80'],['Best Time','6–9 AM (sunrise)'],['From Delhi','3h Shatabdi train'],['Closed','Fridays only']] },
+      { emoji:'⛵', name:'Udaipur', region:'Rajasthan — City of Lakes', pillClass:'rain-low', pill:'Very Low Rain ✓ Best', desc:'August is arguably the single best month for Udaipur. Lakes are full from monsoon, the city is at its greenest, and humidity is starting to ease. Short evening showers only. Highly recommended.', tags:['City Palace','Lake Pichola','✨ Best month overall'], info:[['Rainfall August','Very Low — ideal'],['City Palace','9 AM – 9 PM daily'],['Airport','UDR (direct to BLR)'],['From Jaipur','~5–6h train or road']] },
+      { emoji:'🌸', name:'Jaipur', region:'Rajasthan — Pink City', pillClass:'rain-low', pill:'Low Rain ✓', desc:'Late August is noticeably drier than July across Rajasthan. The desert landscape is beautifully green, amber fort crowds are at their annual minimum, and evenings are pleasantly cool.', tags:['Amber Fort','Hawa Mahal','✅ Excellent August'], info:[['Rainfall August','Low — drying out'],['Airport','JAI (Jaipur)'],['From Agra','~3h road or train'],['To Udaipur','~5–6h train or road']] },
+      { emoji:'🔱', name:'Old Delhi', region:'Delhi NCR', pillClass:'rain-mid', pill:'Moderate Rain ⚠️', desc:'Much better than July — mornings are often clear in August and the afternoon showers are shorter. Red Fort and Chandni Chowk are very manageable with early starts. Humidity is still high but dropping.', tags:['Red Fort','Chandni Chowk','Go early morning'], info:[['Rainfall August','Moderate — calmer'],['Red Fort','Sunrise–5:30 PM'],['Entry (Indian)','₹35 ≈ CA$0.56'],['Transport','Delhi Metro is great']] },
+    ],
+    southCards: [
+      { emoji:'🏛', name:'Mysore', region:'Karnataka · 3h from BLR', pillClass:'rain-mid', pill:'Moderate Rain', desc:'August is great for Mysore. Slightly cooler than July and the city begins its Dasara preparations in late August — festive atmosphere, floral decorations, and extra buzz at the palace. All indoor sights fully accessible.', tags:['Royal Palace','Dasara Prep late Aug','Mysore Silk'], info:[['Rainfall August','Moderate — manageable'],['Palace Hours','10 AM – 5:30 PM daily'],['Entry (Indian)','₹150 ≈ CA$2.40'],['Distance','~145 km / 3h']] },
+      { emoji:'🐘', name:'Kabini & Nagarhole', region:'Karnataka · 4–5h from BLR', pillClass:'rain-low', pill:'Very Light Rain ✅', desc:'August is peak season for Kabini wildlife — arguably the best month of the year. Rain is reducing to light showers, the forest is lush green, and animals are active and visible. Book resorts at least 2 months ahead.', tags:['Tiger Reserve','Elephants','✨ Peak wildlife month'], info:[['Rainfall August','Very Light — ideal'],['Safaris','6–9 AM & 4–6 PM'],['Distance','~220 km / 4–5h'],['Tip','Book 2–3 months ahead']] },
+      { emoji:'🌄', name:'Ooty', region:'Nilgiris, Tamil Nadu · 5–6h', pillClass:'rain-high', pill:'Still Heavy Rain ❌', desc:'August still brings heavy rain to the Nilgiris — conditions improve only in late September. The tea gardens look stunning but roads remain treacherous and the toy train is often disrupted. Wait for October.', tags:['Toy Train','Tea Gardens','⚠️ Save for Oct–Jun'], info:[['Best Season','October – June'],['August Rainfall','Heavy (easing late Aug)'],['Distance','~270 km / 5–6h'],['Toy Train','Disrupted in rain']] },
+      { emoji:'☕', name:'Coorg (Kodagu)', region:'Karnataka · 5h from BLR', pillClass:'rain-high', pill:'Still Heavy Rain ❌', desc:'Coorg in August is still deeply wet. While slightly calmer than July, it\'s not enough for comfortable travel. Coffee estates are lush but roads can still be difficult. Come back from October onwards.', tags:['Coffee Estates','Abbey Falls','⚠️ Save for Oct–May'], info:[['Best Season','October – May'],['August Rainfall','Heavy (slowly easing)'],['Distance','~250 km / 5h'],['Nearest Town','Madikeri']] },
+      { emoji:'🌊', name:'Goa', region:'Coastal Goa · 9–10h', pillClass:'rain-high', pill:'Heavy Monsoon ❌', desc:'Goa in August still has heavy monsoon rain and rough seas. Some restaurants begin reopening in late August but beaches remain unsafe. Dudhsagar Falls remains spectacular. Proper beach Goa resumes October.', tags:['Beaches','Portuguese Heritage','⚠️ Best Nov–Mar'], info:[['Best Season','November – March'],['August Rainfall','Heavy (easing late Aug)'],['Distance','~560 km / 9–10h'],['Note','Dudhsagar Falls at best']] },
+    ],
+    destinations: {
+      bengaluru: { rain:'ok', rainLabel:'✅ Light Rain', temp:'22–27°C', humidity:'Moderate', verdict:'Pleasantly cool. Light scattered showers. City looks greener and fresher than any other month.' },
+      delhi:     { rain:'warn', rainLabel:'⚠️ Moderate', temp:'28–33°C', humidity:'High', verdict:'Noticeably calmer than July. Afternoon showers but mornings are often clear and breezy.' },
+      agra:      { rain:'warn', rainLabel:'⚠️ Moderate', temp:'27–32°C', humidity:'High', verdict:'Better than July. Morning visits to the Taj are often completely dry. Humidity still high.' },
+      jaipur:    { rain:'ok', rainLabel:'✅ Low', temp:'27–34°C', humidity:'Moderate', verdict:'Late August sees even less rain. Rajasthan is lush green and the desert air feels cool in the evenings.' },
+      udaipur:   { rain:'ok', rainLabel:'✅ Very Low', temp:'24–31°C', humidity:'Low–Moderate', verdict:'Arguably the single best month for Udaipur. Lakes full, greenery vibrant, humidity starting to ease.' },
+      mysore:    { rain:'warn', rainLabel:'⚠️ Moderate', temp:'20–27°C', humidity:'High', verdict:'Similar to July but slightly cooler. Mysore Dasara preparations begin late August — festive atmosphere.' },
+    },
+    monsoonCards: [
+      { name:'Udaipur', drc:'drc-green', dot:'dot-green', rain:'Very Low', level:'mc-dry', verdict:'<strong>✅ Best month for Udaipur.</strong> Lakes full from monsoon, greenery at peak, humidity easing. Short evening showers only. Highly recommended.' },
+      { name:'Jaipur', drc:'drc-green', dot:'dot-green', rain:'Low', level:'mc-dry', verdict:'<strong>✅ Excellent in August.</strong> Late August is noticeably drier than July. Desert landscape is beautifully green. Amber Fort crowds are at their annual minimum.' },
+      { name:'Delhi & Agra', drc:'drc-amber', dot:'dot-amber', rain:'Moderate', level:'mc-mild', verdict:'<strong>⚠️ Much better than July.</strong> Monsoon tapering — mornings often clear. Taj Mahal at sunrise in August is frequently rain-free and stunning.' },
+      { name:'Mysore', drc:'drc-amber', dot:'dot-amber', rain:'Moderate', level:'mc-mild', verdict:'<strong>⚠️ Good for indoor sights.</strong> Slightly cooler than July. Late August brings early Dasara preparations — the city takes on a festive gold tone.' },
+      { name:'Kabini Wildlife', drc:'drc-green', dot:'dot-green', rain:'Very Light', level:'mc-dry', verdict:'<strong>✅ Peak wildlife month.</strong> August is arguably the best time — forest is lush, animals are active, rain has reduced to light showers. Book well ahead.' },
+      { name:'Ooty / Coorg', drc:'drc-red', dot:'dot-red', rain:'Heavy', level:'mc-wet', verdict:'<strong>❌ Still avoid in August.</strong> Rain begins easing only in late September. Roads can still flood. Save these gems for October–May.' },
+      { name:'Goa', drc:'drc-red', dot:'dot-red', rain:'Heavy', level:'mc-wet', verdict:'<strong>❌ Still skip in August.</strong> Monsoon continues strongly. Some restaurants reopen late August but beaches remain rough. Wait for October.' },
+    ]
+  }
+};
+
+function setMonth(month) {
+  selectedMonth = month;
+  const d = MONTH_DATA[month];
+
+  // Toggle buttons
+  document.getElementById('btnJuly').classList.toggle('active', month === 'july');
+  document.getElementById('btnAug').classList.toggle('active', month === 'august');
+
+  // Planner sub-text & departure badge
+  document.getElementById('plannerSub').innerHTML = `Tap + or − to adjust days at each destination. ${d.plannerNote}`;
+  document.getElementById('departureBadge').textContent = d.departureBadge;
+
+  // Destination control rain labels
+  DESTINATIONS.forEach(dest => {
+    const mdata = d.destinations[dest.id];
+    if (!mdata) return;
+    const el = document.getElementById(`rain-${dest.id}`);
+    if (el) {
+      el.textContent = mdata.rainLabel;
+      el.className = `dest-rain ${mdata.rain==='ok'?'rain-ok':mdata.rain==='warn'?'rain-warn':'rain-bad'}`;
+    }
+    const tempEl = document.getElementById(`temp-${dest.id}`);
+    if (tempEl) tempEl.textContent = `🌡 ${mdata.temp}  💧 ${mdata.humidity} humidity`;
+    const verdictEl = document.getElementById(`weather-verdict-${dest.id}`);
+    if (verdictEl) verdictEl.textContent = mdata.verdict;
+  });
+
+  // Re-render itinerary (updates rain tags and cost)
+  renderItinerary();
+  updateSummary();
+
+  // Render monsoon cards
+  renderMonsoonCards();
+  renderNorthCards();
+  renderSouthCards();
+
+  // Update transport month label
+  const tml = document.getElementById('transportMonthLabel');
+  if (tml) tml.textContent = month === 'july' ? 'July' : 'August';
+
+  // Update monsoon tips label
+  const tl = document.getElementById('tipsMonthLabel');
+  if (tl) tl.textContent = `Practical Tips for ${month === 'july' ? 'July' : 'August'}`;
+}
+
+function renderNorthCards() {
+  const container = document.getElementById('northCards');
+  if (!container) return;
+  const cards = MONTH_DATA[selectedMonth].northCards;
+  const bannerText = document.getElementById('northBannerText');
+  if (bannerText) bannerText.innerHTML = MONTH_DATA[selectedMonth].northBannerText;
+  container.innerHTML = cards.map(c => `
+    <div class="place-card">
+      <div class="card-header">
+        <span class="card-emoji">${c.emoji}</span>
+        <div class="card-name">${c.name}</div>
+        <div class="card-region">${c.region}</div>
+        <span class="rain-pill ${c.pillClass}">${c.pill}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">${c.desc}</p>
+        <div class="card-tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="card-info">${c.info.map(([l,v])=>`<div class="info-item"><span class="info-label">${l}</span><span class="info-value">${v}</span></div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderSouthCards() {
+  const container = document.getElementById('southCards');
+  if (!container) return;
+  const cards = MONTH_DATA[selectedMonth].southCards;
+  const bannerText = document.getElementById('southBannerText');
+  if (bannerText) bannerText.innerHTML = MONTH_DATA[selectedMonth].southBannerText;
+  container.innerHTML = cards.map(c => `
+    <div class="place-card">
+      <div class="card-header">
+        <span class="card-emoji">${c.emoji}</span>
+        <div class="card-name">${c.name}</div>
+        <div class="card-region">${c.region}</div>
+        <span class="rain-pill ${c.pillClass}">${c.pill}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">${c.desc}</p>
+        <div class="card-tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="card-info">${c.info.map(([l,v])=>`<div class="info-item"><span class="info-label">${l}</span><span class="info-value">${v}</span></div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderMonsoonCards() {
+  const container = document.getElementById('monsoonCards');
+  if (!container) return;
+  const cards = MONTH_DATA[selectedMonth].monsoonCards;
+  container.innerHTML = cards.map(c => `
+    <div class="drc ${c.drc}">
+      <div class="drc-head"><div class="drc-name">${c.name}</div><div class="drc-dot ${c.dot}"></div></div>
+      <div class="drc-months">
+        <div><div class="month-cell ${c.level}">${selectedMonth === 'july' ? 'JULY' : 'AUG'}</div><div class="mc-label">${c.rain}</div></div>
+      </div>
+      <p class="drc-verdict">${c.verdict}</p>
+    </div>`).join('');
+}
+
 // ─── DATA ───────────────────────────────────────────────────────────────────
 const DESTINATIONS = [
   {
@@ -700,13 +921,16 @@ function renderControls() {
   container.innerHTML = DESTINATIONS.map(d => {
     const val = state[d.id];
     const pct = (val / d.maxDays) * 100;
+    const mdata = MONTH_DATA[selectedMonth].destinations[d.id] || {};
     return `
     <div class="dest-control">
       <div class="dest-header">
         <div class="dest-name">${d.emoji} ${d.name}</div>
         <div class="dest-days-badge" id="badge-${d.id}">${val} day${val!==1?'s':''}</div>
       </div>
-      <div class="dest-rain ${d.rain==='ok'?'rain-ok':d.rain==='warn'?'rain-warn':'rain-bad'}">${d.rainLabel}</div>
+      <div class="dest-rain ${d.rain==='ok'?'rain-ok':d.rain==='warn'?'rain-warn':'rain-bad'}" id="rain-${d.id}">${mdata.rainLabel || d.rainLabel}</div>
+      <div style="font-size:11px;color:rgba(244,235,216,.35);margin-bottom:6px;" id="temp-${d.id}">🌡 ${mdata.temp||'—'}  💧 ${mdata.humidity||'—'} humidity</div>
+      <div style="font-size:11px;color:rgba(244,235,216,.4);margin-bottom:10px;line-height:1.4;" id="weather-verdict-${d.id}">${mdata.verdict||''}</div>
       <div style="font-size:11px;color:rgba(244,235,216,.4);margin-bottom:10px;">
         ${d.costPerDay > 0 ? `~CA$${d.costPerDay}/day (hotel + food)` : 'Free — your home!'}
       </div>
@@ -793,7 +1017,7 @@ function renderItinerary() {
         <div class="itin-day-title">${d.act.title}</div>
         <div class="itin-day-desc">${d.act.desc}</div>
         <div class="itin-tags">
-          <span class="itin-tag">${d.dest.rainLabel}</span>
+          <span class="itin-tag">${(MONTH_DATA[selectedMonth].destinations[d.dest.id]||{}).rainLabel || d.dest.rainLabel}</span>
           ${d.dest.costPerDay > 0 ? `<span class="itin-tag">~CA$${d.dest.costPerDay}/day</span>` : '<span class="itin-tag">🏠 Free — home</span>'}
         </div>
       </div>
@@ -886,6 +1110,11 @@ renderControls();
 renderItinerary();
 updateSummary();
 renderTransport();
+renderMonsoonCards();
+renderNorthCards();
+renderSouthCards();
+// Set initial planner sub label
+document.getElementById('plannerSub').innerHTML = MONTH_DATA[selectedMonth].plannerNote.replace('Travelling in ', 'Tap + or − to adjust days at each destination. Travelling in ');
 </script>
 </body>
 </html>
